@@ -23,9 +23,9 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-calendar",
-    "rev": "b3d681b390d2d3a30bda9aaa72a0b225ec970586",
-    "narHash": "sha256-c/DNcCxMtdSMqUfi3QlYKjcq7c0jJU/gjRCWDjSH1zY=",
-    "lastModified": 1796554114,
+    "rev": "17c0296c61319beb03a6b1ee3a031b40329acf44",
+    "narHash": "sha256-jP6LyJvprFqgIN3zbl6BapgN5ehAD1KQw/3pnP3g/KI=",
+    "lastModified": 1796657218,
     "public": true
   },
   "den": {
@@ -41,18 +41,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-files",
-    "rev": "47562f5a5d19feebf4b4df4214f90de9cca1bef6",
-    "narHash": "sha256-3506KyrWbmNWc+14DKs+0mWDabKKt3I6B2mKtCzDpr4=",
-    "lastModified": 1796553299,
+    "rev": "f8998bacbb67f746e710143c5f56a3411a8e91c7",
+    "narHash": "sha256-054p8CejGUy+yyN1+jq62ev0g3s/+UHkiiYt3ewQ03s=",
+    "lastModified": 1796657182,
     "public": true
   },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
-    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
-    "lastModified": 1796026689,
+    "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
+    "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
+    "lastModified": 1796676218,
     "public": true
   },
   "dms": {
@@ -68,18 +68,18 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "f845a29fabb365ce7e01eee9142904ea9b949190",
-    "narHash": "sha256-4zj8QoPHKmbtkCKue+WOYVXeGo24o3bLEr96LzAxdiw=",
-    "lastModified": 1796616512,
+    "rev": "7e2f65fef6f92c93f63f315a7239279460710a73",
+    "narHash": "sha256-Wkr+zvxD+cTDzGLIW7uC3P7r1lTHlJEeG/g3j74LiZ4=",
+    "lastModified": 1796668621,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
-    "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
-    "lastModified": 1796619730,
+    "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
+    "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
+    "lastModified": 1796710576,
     "public": true
   },
   "import-tree": {
@@ -158,9 +158,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "d20f31e7b8f359d820a613309e037b202e4c87e1",
-    "narHash": "sha256-MGsZ/wN3BFEVuGpqmcKoeA6KLTRQE0dSXrggb9NaKM8=",
-    "lastModified": 1796637457,
+    "rev": "b4e7be50846a49d53385a9315bd1ad9b41f44837",
+    "narHash": "sha256-ZDl7R7ZnCv5FML1BUEmpZ5F/4ylN/1oGOhJhRGV1zPI=",
+    "lastModified": 1796676164,
     "public": true
   },
   "vicinae-extensions": {
