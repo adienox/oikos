@@ -1,5 +1,5 @@
 {den, ...}: {
-  den.aspects.server = {
+  den.aspects.server = {host, ...}: {
     includes = let
       asp = den.aspects;
     in [

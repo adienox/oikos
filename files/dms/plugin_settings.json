@@ -20,7 +20,12 @@
     "cpuTempVisualStyle": "gauge",
     "cpuTempShowText": false,
     "ramUsageVisualStyle": "gauge",
-    "ramUsageShowText": false
+    "ramUsageShowText": false,
+    "cpuTempDangerThreshold": 90,
+    "cpuTempWarningThreshold": 80,
+    "gpuTempEnabled": false,
+    "gpuTempVisualStyle": "gauge",
+    "gpuTempShowText": false
   },
   "wallpaperCarousel": {
     "enableHoldExpand": "true",
