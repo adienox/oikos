@@ -18,7 +18,7 @@ rec {
     emoji = "Apple Color Emoji";
   };
 
-  # Syncthing mesh. Referenced by modules/home/programs/system-tools/syncthing.nix.
+  # Syncthing mesh.
   syncthing.devices = {
     axiom = {
       id = "7MMDVVS-5KYYTT5-NGYSA5V-VAEFDNP-YACRMNN-SXG6T5G-G2D2NZG-JLRVMQK";

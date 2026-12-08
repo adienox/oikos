@@ -56,12 +56,6 @@ url = "github:AvengeMedia/dms-plugin-registry"
 [inputs.niri-snap]
 url = "github:adienox/niri-snap"
 
-[inputs.dcal]
-url = "github:duxlabs-dev/dux-calendar"
-
-[inputs.dfiles]
-url = "github:duxlabs-dev/dux-files"
-
 # ── apps ────────────────────────────────────────────────────────────────
 [inputs.vicinae]
 url = "github:vicinaehq/vicinae"
