@@ -19,6 +19,8 @@ jobs:
 
       - name: Update pins
         run: nix run --accept-flake-config github:manic-systems/tack -- update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Open PR
         id: cpr
