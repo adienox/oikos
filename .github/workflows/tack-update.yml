@@ -21,11 +21,19 @@ jobs:
         run: nix run --accept-flake-config github:manic-systems/tack -- update
 
       - name: Open PR
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
+          token: ${{ secrets.PR_TOKEN }}
           branch: chore/tack-update
           commit-message: "chore: update tack pins"
           title: "chore: update tack pins"
           body: "Automated `tack update`."
           add-paths: .tack/pins.lock.json
           delete-branch: true
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number
+        run: gh pr merge --auto --squash "${{ steps.cpr.outputs.pull-request-number }}"
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
