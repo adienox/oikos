@@ -18,7 +18,7 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@main
 
       - name: Update pins
-        run: nix run github:manic-systems/tack -- update
+        run: nix run --accept-flake-config github:manic-systems/tack -- update
 
       - name: Open PR
         uses: peter-evans/create-pull-request@v7
