@@ -28,16 +28,16 @@
 
       nix.optimise.automatic = true;
 
-      # system.autoUpgrade = {
-      #   enable = true;
-      #   flake = "github:adienox/oikos#${host.hostName}";
-      #   dates = "03:00";
-      #   allowReboot = true;
-      #   rebootWindow = {
-      #     lower = "03:00";
-      #     upper = "05:00";
-      #   };
-      # };
+      system.autoUpgrade = {
+        enable = true;
+        flake = "github:adienox/oikos#${host.hostName}";
+        dates = "03:00";
+        allowReboot = true;
+        rebootWindow = {
+          lower = "03:00";
+          upper = "05:00";
+        };
+      };
 
       networking.networkmanager.wifi.powersave = lib.mkForce false;
 

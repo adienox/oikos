@@ -55,9 +55,10 @@
 
       services.cacheBuilder = {
         enable = true;
-        repoUrl = "git@github.com:adienox/arete.git";
+        repoUrl = "git@github.com:adienox/oikos.git";
         sshKeyFile = config.sops.secrets."anomaly/arete-deploy".path;
         signKeyFile = config.sops.secrets."anomaly/harmonia".path;
+        updateInputs = false;
       };
 
       sops.secrets."anomaly/arete-deploy".owner = "cache-builder";
