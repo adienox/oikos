@@ -16,7 +16,11 @@
       };
     };
 
-    homeManager = {pkgs, ...}: {
+    homeManager = {
+      pkgs,
+      helpers,
+      ...
+    }: {
       imports = [
         ./_binds.nix
         ./_settings.nix
@@ -30,6 +34,11 @@
       wayland.windowManager.niri = {
         enable = true;
         enableDefaultConfig = true;
+      };
+
+      home.file = helpers.mkConfigFile {
+        target = ".config/niri/animations.kdl";
+        source = ./animations/directional-wipe.kdl;
       };
     };
   };
