@@ -1,0 +1,65 @@
+[config]
+
+[templates.emacs-ansi-color]
+input_path  = '/home/nox/.config/matugen/templates/emacs-ansi-color.el'
+output_path = '/home/nox/.config/emacs/themes/dank-ansi-color.el'
+
+[templates.emacs-diredfl]
+input_path  = '/home/nox/.config/matugen/templates/emacs-diredfl.el'
+output_path = '/home/nox/.config/emacs/themes/dank-diredfl.el'
+
+[templates.dank-emacs]
+input_path  = '/home/nox/.config/matugen/templates/dank-emacs-theme.el'
+output_path = '/home/nox/.config/emacs/themes/dank-emacs-theme.el'
+
+[templates.vicinae]
+input_path = '/home/nox/.config/matugen/templates/vicinae.toml'
+output_path = '/home/nox/.local/share/vicinae/themes/matugen.toml'
+post_hook = 'vicinae theme set matugen'
+
+[templates.starship]
+input_path = '/home/nox/.config/matugen/templates/starship.toml'
+output_path = '/home/nox/.config/starship.toml'
+
+[templates.mpv]
+input_path = "/home/nox/.config/matugen/templates/mpv-colors.conf"
+output_path = "/home/nox/.config/mpv/mpv-colors.conf"
+
+[templates.tridactyl]
+input_path = '/home/nox/.config/matugen/templates/tridactyl.css'
+output_path = '/home/nox/.config/tridactyl/themes/matugen.css'
+
+[templates.btop]
+input_path = '/home/nox/.config/matugen/templates/btop.theme'
+output_path = '/home/nox/.config/btop/themes/dankcolors.theme'
+
+[templates.termshark]
+input_path  = "/home/nox/.config/matugen/templates/termshark.toml"
+output_path = "/home/nox/.config/termshark/themes/matugen.toml"
+
+[templates.bat]
+input_path  = "/home/nox/.config/matugen/templates/bat.tmTheme"
+output_path = "/home/nox/.config/bat/themes/dank.tmTheme"
+post_hook = 'bat cache --build'
+
+[templates.niri-snap]
+input_path = '~/.config/matugen/templates/niri-snap-colors.json'
+output_path = '~/.config/niri-snap/colors.json'
+
+[templates.wl-kbptr]
+input_path = '~/.config/matugen/templates/wl-kbptr'
+output_path = '~/.config/wl-kbptr/config'
+
+[templates.pinax]
+input_path  = '~/.config/matugen/templates/pinax-colors.json'
+output_path = '~/.local/state/pinax/colors.json'
+
+[templates.fish]
+input_path = "~/.config/matugen/templates/fish.theme"
+output_path = "~/.config/fish/themes/matugen.theme"
+post_hook = "fish -c 'fish_config theme choose matugen'"
+
+[templates.qutebrowser]
+input_path = '~/.config/matugen/templates/qutebrowser.py'
+output_path = '~/.config/qutebrowser/matugen.py'
+post_hook = "~/.config/matugen/hooks/reload-qb.sh"

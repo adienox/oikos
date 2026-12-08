@@ -1,0 +1,124 @@
+{
+  "dankKDEConnect": {
+    "enabled": true,
+    "selectedDeviceId": "bc8b32448735468996bf5cb7054315c5",
+    "deviceImageMap": "{\"f2742624e1dd45fc990f89026937b3f8\":\"file:///home/nox/Documents/projects/arete/modules/home/files/dms/op-11.jpg\",\"bc8b32448735468996bf5cb7054315c5\":\"file:///home/nox/Documents/projects/arete/modules/home/files/dms/op-11.jpg\"}"
+  },
+  "hiddenBar": {
+    "enabled": false,
+    "collapseDelay": 1,
+    "hideIconPillWhenCollapsed": true,
+    "hideIconPillWhenExpanded": true,
+    "showRegionPreview": false
+  },
+  "systemMonitorPlus": {
+    "enabled": true,
+    "cpuTempEnabled": true,
+    "ramUsageEnabled": true,
+    "cpuUsageVisualStyle": "gauge",
+    "cpuUsageShowText": false,
+    "cpuTempVisualStyle": "gauge",
+    "cpuTempShowText": false,
+    "ramUsageVisualStyle": "gauge",
+    "ramUsageShowText": false
+  },
+  "wallpaperCarousel": {
+    "enableHoldExpand": "true",
+    "enabled": true,
+    "expandMultiplier": 140,
+    "expandSelected": "true",
+    "holdDelay": 750,
+    "holdExpandRatio": 40,
+    "overlayOpacity": 55,
+    "borderWidth": 0,
+    "carouselMode": "wrap"
+  },
+  "dankHooks": {
+    "enabled": true
+  },
+  "fullscreenPowerMenu": {
+    "enabled": true,
+    "animationSpeed": 100,
+    "primaryTintEnabled": false,
+    "dimOpacity": 80,
+    "menuOpacity": 35,
+    "animationsEnabled": true
+  },
+  "smartTimer": {
+    "enabled": true,
+    "noTrigger": true,
+    "tick": true,
+    "sound": "custom",
+    "customSound": "/home/nox/.local/share/assets/timer.wav",
+    "volume": 60,
+    "hourglassStyle": "classic",
+    "alertKind": "halo",
+    "alertScreen": "focused"
+  },
+  "aiUsage": {
+    "enabled": true,
+    "piSessionsDir": "~/.pi/agent/sessions",
+    "openRouterApiKeyFile": "~/.config/sops-nix/secrets/dms/open-router",
+    "refreshInterval": 60
+  },
+  "dankClight": {
+    "enabled": false
+  },
+  "orgClock": {
+    "enabled": true,
+    "saveAfterEdit": true,
+    "alwaysShow": true,
+    "pollSeconds": 60,
+    "calendarCommand": "! dms ipc call dash open plugin_dashWeek",
+    "editorCommand": "! emacsclient -c -F '((name . \"emacs-float\"))' --eval '(+config/open-org-subtree {line} \"{file}\")'",
+    "showKeyHints": false,
+    "clockInCommand": "~/.config/scripts/clockin.sh",
+    "clockOutCommand": "~/.config/scripts/clockout.sh",
+    "newTaskFile": "~/Documents/notes/inbox/quickadd.org"
+  },
+  "ccTestTab": {
+    "enabled": true,
+    "clicks": 14
+  },
+  "dashTestTab": {
+    "enabled": true
+  },
+  "dashWeek": {
+    "enabled": true,
+    "orgDir": "~/Documents/notes/inbox",
+    "todoKeywords": "TODO NEXT WAIT PROG | DONE NOPE",
+    "orgOpenCommand": "emacsclient -c -F '((name . \"emacs-float\"))' --eval '(+config/open-org-subtree {line} \"{file}\")'",
+    "jumpToDate": "",
+    "notifSnoozeMinutes": 5
+  },
+  "orbitBluetooth": {
+    "enabled": true,
+    "pcLevels": {
+      "80:99:E7:FF:4A:2B": 1
+    },
+    "glyphOverrides": {
+      "80:99:E7:FF:4A:2B": "headphonesPremium"
+    }
+  },
+  "dashBatteryReplica": {
+    "enabled": true
+  },
+  "dashBattery": {
+    "enabled": true
+  },
+  "orgAgenda": {
+    "enabled": true,
+    "orgDir": "~/Documents/notes/inbox",
+    "notifSnoozeMinutes": 5
+  },
+  "hydrationWidget": {
+    "enabled": true,
+    "sparkyUrl": "https://fitness.adhk.dev",
+    "sparkyApiKey": "",
+    "logWaterAmountMl": 350,
+    "refreshInterval": 60,
+    "sparkyApiKeyFile": "~/.config/sops-nix/secrets/dms/sparky",
+    "goalMl": "3500",
+    "logWaterPresets": "180,500,1000"
+  }
+}

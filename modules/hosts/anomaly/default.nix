@@ -1,0 +1,67 @@
+{
+  den,
+  inputs,
+  ...
+}: {
+  den.hosts.x86_64-linux.anomaly.users.nox = {};
+  den.aspects.anomaly = {
+    includes = let
+      asp = den.aspects;
+    in [
+      asp.server
+      asp.disko
+      asp.nvidia
+      asp.laptop-lid
+      asp.cache-builder
+    ];
+
+    nixos = {
+      pkgs,
+      config,
+      lib,
+      ...
+    }: {
+      imports = [
+        ./_hardware.nix
+        ./_disko.nix
+        inputs.nixos-hardware.nixosModules.lenovo-legion-15arh05h
+      ];
+
+      boot.kernelPackages = pkgs.linuxPackages_zen;
+
+      # Legion-specific Prime bus IDs (overrides the nixos-hardware defaults).
+      hardware.nvidia.prime = lib.mkForce {
+        amdgpuBusId = "PCI:5:0:0";
+        nvidiaBusId = "PCI:1:0:0";
+      };
+
+      # sick and tired of these devices always switching names
+      services.udev.extraRules = ''
+        KERNEL=="card*", KERNELS=="0000:05:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/amd-igpu"
+        KERNEL=="card*", KERNELS=="0000:01:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/nvidia-dgpu"
+      '';
+
+      systemd.services.battery-conservation = {
+        wantedBy = ["multi-user.target"];
+        after = ["systemd-modules-load.service"];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+        script = ''
+          echo 1 > /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
+        '';
+      };
+
+      services.cacheBuilder = {
+        enable = true;
+        repoUrl = "git@github.com:adienox/arete.git";
+        sshKeyFile = config.sops.secrets."anomaly/arete-deploy".path;
+        signKeyFile = config.sops.secrets."anomaly/harmonia".path;
+      };
+
+      sops.secrets."anomaly/arete-deploy".owner = "cache-builder";
+      sops.secrets."anomaly/harmonia" = {};
+    };
+  };
+}

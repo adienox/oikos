@@ -1,0 +1,8 @@
+{
+  den.aspects.kdeconnect.nixos = {
+    programs.kdeconnect = {
+      enable = true;
+      openFirewall = true;
+    };
+  };
+}

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# @vicinae.schemaVersion 1
+# @vicinae.title Headphones Ambient
+# @vicinae.mode compact
+# @vicinae.icon 🎧
+# @vicinae.argument1 {"type": "text", "placeholder": "level (1-20) or off"}
+
+set -euo pipefail
+
+level="$1"
+
+DEVICE="ichos"
+
+if [[ "$level" == "off" ]]; then
+    exec sonyctl --mode nc "$DEVICE"
+else
+    exec sonyctl --ambient "$level" "$DEVICE"
+fi

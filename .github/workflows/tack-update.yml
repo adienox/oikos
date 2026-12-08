@@ -1,0 +1,31 @@
+name: update tack pins
+
+on:
+  schedule:
+    - cron: "15 18 * * *"   # 00:00 Asia/Kathmandu
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Update pins
+        run: nix run github:manic-systems/tack -- update
+
+      - name: Open PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/tack-update
+          commit-message: "chore: update tack pins"
+          title: "chore: update tack pins"
+          body: "Automated `tack update`."
+          add-paths: .tack/pins.lock.json
+          delete-branch: true

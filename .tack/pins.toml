@@ -1,0 +1,77 @@
+[shorturls]
+# gh = "github:{path}"
+
+[all_follow]
+nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+# ── core ────────────────────────────────────────────────────────────────
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+# ── den ─────────────────────────────────────────────────────────────────
+[inputs.den]
+url = "github:denful/den/v0.20.0"
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+
+# ── system ──────────────────────────────────────────────────────────────
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware/master"
+
+[inputs.quadlet-nix]
+url = "github:SEIAROTg/quadlet-nix"
+
+[inputs.xremap]
+url = "github:xremap/nix-flake"
+
+# ── desktop ─────────────────────────────────────────────────────────────
+[inputs.dms]
+url = "github:duxlabs-dev/dux-shell/stable"
+
+[inputs.dms-plugin]
+url = "github:AvengeMedia/dms-plugin-registry"
+
+[inputs.niri-snap]
+url = "github:adienox/niri-snap"
+
+[inputs.dcal]
+url = "github:duxlabs-dev/dux-calendar"
+
+[inputs.dfiles]
+url = "github:duxlabs-dev/dux-files"
+
+# ── apps ────────────────────────────────────────────────────────────────
+[inputs.vicinae]
+url = "github:vicinaehq/vicinae"
+exclude_follow = ["*"]
+
+[inputs.vicinae-extensions]
+url = "github:vicinaehq/extensions"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.spicetify-nix]
+url = "github:Gerg-L/spicetify-nix"

@@ -1,0 +1,18 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "matugen"
+
+[palettes.matugen]
+red     = "{{colors.error.default.hex}}"
+green   = "{{colors.secondary.default.hex}}"
+yellow  = "{{colors.tertiary_fixed_dim.default.hex}}"
+blue    = "{{colors.primary_fixed_dim.default.hex}}"
+purple  = "{{colors.tertiary.default.hex}}"
+cyan    = "{{colors.primary.default.hex}}"
+
+bright-red    = "{{colors.error.default.hex}}"
+bright-green  = "{{colors.secondary.default.hex}}"
+bright-yellow = "{{colors.tertiary_fixed_dim.default.hex}}"
+bright-blue   = "{{colors.primary_fixed_dim.default.hex}}"
+bright-purple = "{{colors.tertiary.default.hex}}"
+bright-cyan   = "{{colors.primary.default.hex}}"
