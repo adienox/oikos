@@ -1,8 +1,6 @@
 {
   "$declared": {
-    "dcal": "github:duxlabs-dev/dux-calendar",
     "den": "github:denful/den/v0.20.0",
-    "dfiles": "github:duxlabs-dev/dux-files",
     "disko": "github:nix-community/disko",
     "dms": "github:duxlabs-dev/dux-shell/stable",
     "dms-plugin": "github:AvengeMedia/dms-plugin-registry",
@@ -19,15 +17,6 @@
     "vicinae-extensions": "github:vicinaehq/extensions",
     "xremap": "github:xremap/nix-flake"
   },
-  "dcal": {
-    "type": "github",
-    "owner": "duxlabs-dev",
-    "repo": "dux-calendar",
-    "rev": "17c0296c61319beb03a6b1ee3a031b40329acf44",
-    "narHash": "sha256-jP6LyJvprFqgIN3zbl6BapgN5ehAD1KQw/3pnP3g/KI=",
-    "lastModified": 1796657218,
-    "public": true
-  },
   "den": {
     "type": "github",
     "owner": "denful",
@@ -35,15 +24,6 @@
     "rev": "12b2146708a7bc96f26604ae6dd4fd1d0c0d4691",
     "narHash": "sha256-4RqSFoccwakuCWob78d28kUOjuHdhT1TVETLNaX8NdA=",
     "lastModified": 1794889876,
-    "public": true
-  },
-  "dfiles": {
-    "type": "github",
-    "owner": "duxlabs-dev",
-    "repo": "dux-files",
-    "rev": "f8998bacbb67f746e710143c5f56a3411a8e91c7",
-    "narHash": "sha256-054p8CejGUy+yyN1+jq62ev0g3s/+UHkiiYt3ewQ03s=",
-    "lastModified": 1796657182,
     "public": true
   },
   "disko": {
