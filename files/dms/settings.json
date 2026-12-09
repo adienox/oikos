@@ -294,7 +294,7 @@
     {
       "id": "brightnessSlider",
       "enabled": true,
-      "deviceName": "ddc:i2c-16",
+      "deviceName": "ddc:i2c-14",
       "w": 4,
       "h": 1,
       "col": 4,

@@ -53,10 +53,10 @@
       ];
 
       home.file = helpers.mkFiles {
-        symlinked = [
+        copied = [
           {
             target = ".config/fastfetch";
-            source = "${homeFiles}/fastfetch";
+            source = ../../../files/fastfetch;
           }
         ];
       };

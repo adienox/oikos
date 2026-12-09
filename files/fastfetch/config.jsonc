@@ -29,6 +29,7 @@
     { "type": "kernel", "key": " kernel", "format": "{release}" },
     { "type": "uptime", "key": " up", "format": "{days}d {hours}h" },
     { "type": "disk", "key": " disk", "format": "{size-used}" },
+    { "type": "battery", "key": " battery", "format": "{capacity}", "percent": { "type": 1 } },
     "break",
     { "type": "custom", "format": "\u001b[38;2;91;102;120m── rice ────────────────" },
     { "type": "wm", "key": " wm", "format": "{pretty-name}" },
