@@ -48,9 +48,9 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "7e2f65fef6f92c93f63f315a7239279460710a73",
-    "narHash": "sha256-Wkr+zvxD+cTDzGLIW7uC3P7r1lTHlJEeG/g3j74LiZ4=",
-    "lastModified": 1796668621,
+    "rev": "c9823a8bfd53e36f136442f5d93288802983b6ac",
+    "narHash": "sha256-u34ONQ/ZgRewsE/S1DxcbBPh/jeT1UB/93u5h0i2FlQ=",
+    "lastModified": 1796783939,
     "public": true
   },
   "home-manager": {
@@ -138,9 +138,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "b4e7be50846a49d53385a9315bd1ad9b41f44837",
-    "narHash": "sha256-ZDl7R7ZnCv5FML1BUEmpZ5F/4ylN/1oGOhJhRGV1zPI=",
-    "lastModified": 1796676164,
+    "rev": "6a9521cbc784994d2c69334514cf904c8efddfbb",
+    "narHash": "sha256-1+l14HvThEDh0xxbdDnCkU6rnWCWo79yUPLEbRRk3x4=",
+    "lastModified": 1796727806,
     "public": true
   },
   "vicinae-extensions": {
