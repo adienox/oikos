@@ -5,8 +5,12 @@
     ...
   }: {
     includes = [
-      ({user, ...}: {
-        homeManager.imports = [(import ./_providers.nix user)];
+      ({
+        host,
+        user,
+        ...
+      }: {
+        homeManager.imports = [(import ./_providers.nix {inherit host user;})];
       })
     ];
 

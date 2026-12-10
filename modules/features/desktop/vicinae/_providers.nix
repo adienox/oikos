@@ -1,4 +1,7 @@
-user: {
+{
+  host,
+  user,
+}: {
   pkgs,
   config,
   lib,
@@ -82,11 +85,11 @@ in {
     "vicinae-secrets.json".content = builtins.toJSON {
       providers = {
         "@knoopx/home-assistant".preferences = {
-          url = "https://home.chipmunk-teeth.ts.net";
+          url = "https://home.${host.domain}";
           token = config.sops.placeholder."services/homeassistant";
         };
         "@semyon_surkov/freshrss".preferences = {
-          baseUrl = "https://rss.adhk.dev";
+          baseUrl = "https://rss.${host.domain}";
           username = "adienox";
           apiPassword = config.sops.placeholder."services/freshrss";
         };
