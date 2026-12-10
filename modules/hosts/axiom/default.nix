@@ -3,7 +3,10 @@
   inputs,
   ...
 }: {
-  den.hosts.x86_64-linux.axiom.users.nox = {};
+  den.hosts.x86_64-linux.axiom = {
+    users.nox = {};
+    syncthing.id = "7MMDVVS-5KYYTT5-NGYSA5V-VAEFDNP-YACRMNN-SXG6T5G-G2D2NZG-JLRVMQK";
+  };
 
   den.aspects.axiom = {
     includes = let
@@ -15,7 +18,6 @@
     ];
 
     nixos = {
-      pkgs,
       config,
       lib,
       ...
@@ -24,12 +26,12 @@
         ./_hardware.nix
         inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
       ];
-      boot.kernelPackages = pkgs.linuxPackages_zen;
 
       systemd.sleep.settings.Sleep = {
         AllowSuspendThenHibernate = "yes";
         HibernateDelaySec = "30min";
       };
+      services.fprintd.enable = true;
 
       services.logind.settings.Login = {
         HandleLidSwitch = "suspend-then-hibernate";

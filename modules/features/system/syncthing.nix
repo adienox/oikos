@@ -1,25 +1,43 @@
 {
-  den.aspects.syncthing = {host, ...}: {
-    homeManager = {
-      config,
-      vars,
-      ...
-    }: {
+  den,
+  config,
+  lib,
+  ...
+}: let
+  allHosts = lib.concatMap builtins.attrValues (builtins.attrValues den.hosts);
+
+  hostDevices = lib.listToAttrs (map (h: {
+      name = h.hostName;
+      value = {
+        id = h.syncthing.id;
+        addresses = [h.syncthing.address];
+      };
+    })
+    allHosts);
+
+  allDevices = hostDevices // config.syncthing.externalDevices;
+in {
+  den.aspects.syncthing = {
+    host,
+    user,
+    ...
+  }: {
+    homeManager = {config, ...}: {
       sops.secrets = {
-        "syncthing/${host.name}/cert" = {};
-        "syncthing/${host.name}/key" = {};
+        "syncthing/${host.hostName}/cert" = {};
+        "syncthing/${host.hostName}/key" = {};
         "syncthing/password" = {};
       };
       services.syncthing = {
         enable = true;
 
         guiCredentials = {
-          username = vars.user;
+          username = user.userName;
           passwordFile = config.sops.secrets."syncthing/password".path;
         };
 
-        cert = config.sops.secrets."syncthing/${host.name}/cert".path;
-        key = config.sops.secrets."syncthing/${host.name}/key".path;
+        cert = config.sops.secrets."syncthing/${host.hostName}/cert".path;
+        key = config.sops.secrets."syncthing/${host.hostName}/key".path;
 
         settings.options = {
           localAnnounceEnabled = false;
@@ -30,7 +48,7 @@
         };
 
         overrideDevices = false;
-        settings.devices = vars.syncthing.devices;
+        settings.devices = allDevices;
 
         overrideFolders = false;
         # FIXME: update the following to also be able to specify which host can share the folder from
@@ -48,10 +66,9 @@
               "hawk"
               "axiom"
               "anomaly"
-              "impel"
             ];
             id = "notes";
-            path = vars.paths.notes;
+            path = user.paths.notes;
           };
           "state" = {
             devices = [

@@ -1,10 +1,19 @@
 {inputs, ...}: {
   den.aspects.vicinae = {
+    host,
+    user,
+    ...
+  }: {
+    includes = [
+      ({user, ...}: {
+        homeManager.imports = [(import ./_providers.nix user)];
+      })
+    ];
+
     nixos.imports = [inputs.vicinae.nixosModules.default];
 
     homeManager = {
       pkgs,
-      vars,
       config,
       helpers,
       ...
@@ -12,7 +21,6 @@
       imports = [
         inputs.vicinae.homeManagerModules.default
         ./_extensions.nix
-        ./_providers.nix
       ];
 
       home.packages = with pkgs; [
@@ -36,7 +44,7 @@
           enable = true;
           autoStart = true;
           environment = {
-            EMOJI_FONT = vars.fonts.emoji;
+            EMOJI_FONT = host.fonts.emoji;
           };
         };
 
@@ -49,7 +57,7 @@
           font = {
             rendering = "native";
             normal = {
-              family = vars.fonts.variable;
+              family = host.fonts.variable;
               size = 12.5;
             };
           };
@@ -101,7 +109,7 @@
 
       home.file = helpers.mkSymlinkedFile {
         target = ".local/share/vicinae/scripts";
-        source = "${vars.paths.homeFiles}/vicinae-scripts";
+        source = "${user.paths.homeFiles}/vicinae-scripts";
       };
     };
   };

@@ -1,6 +1,14 @@
 {...}: {
   den.aspects.niri = {
-    nixos = {...}: {
+    includes = [
+      ({user, ...}: {
+        homeManager.imports = [(import ./_binds.nix user)];
+      })
+    ];
+
+    nixos = {
+      services.displayManager.ly.enable = true;
+
       programs = {
         niri.enable = true;
         uwsm = {
@@ -10,6 +18,7 @@
               prettyName = "Niri";
               comment = "Niri compositor managed by UWSM";
               binPath = "/run/current-system/sw/bin/niri";
+              extraArgs = ["--session"];
             };
           };
         };
@@ -21,10 +30,7 @@
       helpers,
       ...
     }: {
-      imports = [
-        ./_binds.nix
-        ./_settings.nix
-      ];
+      imports = [./_settings.nix];
 
       home.packages = with pkgs; [
         wl-clipboard

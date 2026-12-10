@@ -102,19 +102,33 @@
               y = 0;
             };
             focus-at-startup = {};
+            variable-refresh-rate = {};
+          };
+        }
+        {
+          output = {
+            _args = ["DP-2"];
+            transform = "normal";
+            mode = "2560x1440@144.002";
+            position._props = {
+              x = 2880;
+              y = 0;
+            };
+            focus-at-startup = {};
+            variable-refresh-rate = {};
           };
         }
         {
           workspace = {
             _args = ["web"];
-            open-on-output = "HDMI-A-1";
+            open-on-output = "DP-2";
           };
         }
 
         {
           workspace = {
             _args = ["editor"];
-            open-on-output = "HDMI-A-1";
+            open-on-output = "DP-2";
           };
         }
 

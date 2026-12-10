@@ -1,12 +1,8 @@
 {den, ...}: {
-  den.aspects.rmab = {
+  den.aspects.rmab = {host, ...}: {
     includes = [den.aspects.virtualization.quadlet];
 
-    nixos = {
-      config,
-      vars,
-      ...
-    }: let
+    nixos = {config, ...}: let
       dataDir = "/var/lib/readmeabook";
       uid = config.users.users.readmeabook.uid;
       gid = config.users.groups.media.gid;
@@ -58,7 +54,7 @@
             PUID = toString uid;
             PGID = toString gid;
             UMASK = "002"; # group-writable: files 664, dirs 775
-            PUBLIC_URL = "http://rmab.${vars.domain}";
+            PUBLIC_URL = "http://rmab.${host.domain}";
           };
 
           healthCmd = "curl -f http://localhost:3030/api/health";

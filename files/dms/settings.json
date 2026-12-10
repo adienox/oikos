@@ -591,14 +591,14 @@
   },
   "useSystemSoundTheme": true,
   "acLockTimeout": 300,
-  "acSuspendTimeout": 1800,
+  "acSuspendTimeout": 0,
   "acSuspendBehavior": 2,
   "acProfileName": "1",
   "acPostLockMonitorTimeout": 30,
   "batteryProfileName": "0",
   "batteryCriticalNotificationType": 1,
   "batteryAutoPowerSaver": true,
-  "lowerDisplayRefreshRateOnBattery": true,
+  "lowerDisplayRefreshRateOnBattery": false,
   "lockBeforeSuspend": true,
   "matugenTemplateEmacs": false,
   "notificationOverlayEnabled": true,
@@ -951,7 +951,22 @@
   "frameBarInsetPadding": 8,
   "configVersion": 42,
   "bluetoothMprisEnabled": false,
-  "displayPreviousRefreshModes": {},
+  "displayPreviousRefreshModes": {
+    "niri": {
+      "DP-2": {
+        "mode": "2560x1440@144.002"
+      },
+      "PNP(DHI) DHI-LM27-E331 0x00000001": {
+        "mode": "2560x1440@144.002"
+      },
+      "PNP(DHI) DHI-LM27-E331": {
+        "mode": "2560x1440@144.002"
+      },
+      "desc:PNP(DHI) DHI-LM27-E331 0x00000001": {
+        "mode": "2560x1440@144.002"
+      }
+    }
+  },
   "lockPamExternallyManaged": false,
   "enableFprint": true,
   "blurWallpaperOnOverview": false,

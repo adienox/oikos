@@ -7,7 +7,7 @@
       tlp.enable = false;
     };
 
-    powerManagement.powertop.enable = true;
+    # powerManagement.powertop.enable = true;
     environment.systemPackages = [pkgs.powertop];
   };
 }

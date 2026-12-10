@@ -2,26 +2,19 @@
   secretsFile = ../../../secrets/secrets.sops.yaml;
 in {
   den.aspects.sops = {
-    nixos = {vars, ...}: {
+    nixos = {
       imports = [inputs.sops-nix.nixosModules.sops];
       sops = {
         defaultSopsFile = secretsFile;
-        age.sshKeyPaths = ["${vars.home}/.ssh/id_ed25519"];
+        age.keyFile = "/var/lib/sops-nix/key.txt";
       };
-      # System secrets are decrypted by the initrd activation script, before
-      # /home is normally mounted, but the age identity above lives in the
-      # user's home. Without mounting /home early, sops fails with
-      #   Cannot read ssh key '${vars.home}/.ssh/id_ed25519': No such file or directory
-      # and system secrets are never created.
-      fileSystems."/home".neededForBoot = true;
     };
 
-    homeManager = {vars, ...}: {
+    homeManager = {config, ...}: {
       imports = [inputs.sops-nix.homeManagerModules.sops];
-
       sops = {
         defaultSopsFile = secretsFile;
-        age.sshKeyPaths = ["${vars.home}/.ssh/id_ed25519"];
+        age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
       };
     };
   };

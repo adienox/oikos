@@ -14,7 +14,7 @@ in rec {
   # Usage:
   #   mkSymlinkedFile {
   #     target = ".config/example/config.toml";
-  #     source = "${vars.paths.homeFiles}/config.toml";
+  #     source = "${user.paths.homeFiles}/config.toml";
   #   }
   mkSymlinkedFile = {
     target,
@@ -28,8 +28,8 @@ in rec {
   #
   # Usage:
   #   home.file = mkSymlinkedFiles [
-  #     { target = ".config/app"; source = "${vars.paths.homeFiles}/app"; }
-  #     { target = ".local/bin"; source = "${vars.paths.homeFiles}/bin"; }
+  #     { target = ".config/app"; source = "${user.paths.homeFiles}/app"; }
+  #     { target = ".local/bin"; source = "${user.paths.homeFiles}/bin"; }
   #   ];
   mkSymlinkedFiles = files: lib.foldl' (acc: f: acc // mkSymlinkedFile f) {} files;
 
@@ -64,7 +64,7 @@ in rec {
   # Usage:
   #   home.file = mkFiles {
   #     symlinked = [
-  #       { target = ".config/app"; source = "${vars.paths.homeFiles}/app"; }
+  #       { target = ".config/app"; source = "${user.paths.homeFiles}/app"; }
   #     ];
   #     copied = [
   #       { target = ".XCompose"; source = ./files/.XCompose; }

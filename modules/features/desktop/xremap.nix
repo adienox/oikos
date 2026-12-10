@@ -1,24 +1,17 @@
 {inputs, ...}: {
   den.aspects.xremap = {user, ...}: {
-    nixos = let
-      username = user.userName;
-    in {
+    nixos = {
       hardware.uinput.enable = true;
-      users.groups.uinput.members = [username];
-      users.groups.input.members = [username];
       services.udev.extraRules = ''
         KERNEL=="uinput", GROUP="input", TAG+="uaccess"
       '';
 
       programs.ydotool.enable = true;
-      users.groups.ydotool.members = [username];
     };
 
-    homeManager = {
-      pkgs,
-      vars,
-      ...
-    }: {
+    provides.to-users.user.extraGroups = ["uinput" "input" "ydotool"];
+
+    homeManager = {pkgs, ...}: {
       imports = [inputs.xremap.homeManagerModules.default];
 
       services.xremap = {
@@ -100,7 +93,7 @@
           };
           Service = let
             ydotool = "${pkgs.ydotool}/bin/ydotool";
-            xremap-layer-pause = "${vars.paths.scripts}/xremap-layer-pause";
+            xremap-layer-pause = "${user.paths.scripts}/xremap-layer-pause";
           in {
             ExecStart = " ${xremap-layer-pause} -n niri-snap --stop-cmd '${ydotool} key 193:1 193:0' --start-cmd '${ydotool} key 194:1 194:0'";
             Restart = "on-failure";

@@ -1,15 +1,16 @@
 {den, ...}: {
-  den.aspects.piped = {
+  den.aspects.piped = {host, ...}: {
     includes = [den.aspects.virtualization.quadlet];
 
     nixos = {
       config,
       lib,
       pkgs,
-      vars,
       ...
     }: let
       inherit (config.virtualisation.quadlet) networks;
+
+      domain = host.domain;
 
       common = {
         autoStart = true;
@@ -87,8 +88,8 @@
                 entrypoint = "/entrypoint.sh";
                 volumes = ["${frontendEntrypoint}:/entrypoint.sh:ro"];
                 environments = {
-                  API_URL = "https://piped-api.${vars.domain}";
-                  BACKEND_HOSTNAME = "piped-api.${vars.domain}";
+                  API_URL = "https://piped-api.${domain}";
+                  BACKEND_HOSTNAME = "piped-api.${domain}";
                   HTTP_MODE = "https";
                 };
               };
@@ -108,9 +109,9 @@
         content = ''
           PORT:8080
           HTTP_WORKERS: 2
-          PROXY_PART: https://piped-proxy.${vars.domain}
-          API_URL: https://piped-api.${vars.domain}
-          FRONTEND_URL: https://piped.${vars.domain}
+          PROXY_PART: https://piped-proxy.${domain}
+          API_URL: https://piped-api.${domain}
+          FRONTEND_URL: https://piped.${domain}
 
           # Set true to disable new account registration
           DISABLE_REGISTRATION: false

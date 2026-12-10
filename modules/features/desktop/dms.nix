@@ -1,29 +1,8 @@
 {inputs, ...}: {
   den.aspects.dms = {user, ...}: {
-    nixos = {...}: {
-      services.displayManager = {
-        dux-greeter = {
-          enable = true;
-          compositor.name = "niri";
-
-          configHome = "/home/${user.userName}";
-
-          logs = {
-            save = true;
-            path = "/tmp/dms-greeter.log";
-          };
-        };
-      };
-
-      security.pam.services.greetd = {
-        fprintAuth = true;
-      };
-    };
-
     homeManager = {
       pkgs,
       helpers,
-      vars,
       ...
     }: let
       dms-wallpaper-selector = pkgs.makeDesktopItem {
@@ -115,11 +94,11 @@
       home.file = helpers.mkSymlinkedFiles [
         {
           target = ".config/DankMaterialShell/settings.json";
-          source = "${vars.paths.homeFiles}/dms/settings.json";
+          source = "${user.paths.homeFiles}/dms/settings.json";
         }
         {
           target = ".config/DankMaterialShell/plugin_settings.json";
-          source = "${vars.paths.homeFiles}/dms/plugin_settings.json";
+          source = "${user.paths.homeFiles}/dms/plugin_settings.json";
         }
       ];
     };

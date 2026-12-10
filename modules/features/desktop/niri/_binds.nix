@@ -1,12 +1,11 @@
-{
+user: {
   pkgs,
   lib,
-  vars,
   config,
   osConfig ? null,
   ...
 }: let
-  scripts = vars.paths.scripts;
+  scripts = user.paths.scripts;
   uwsm = osConfig != null && (osConfig.programs.uwsm.enable or false);
   emacs = "${scripts}/emacs-frame";
 
@@ -103,7 +102,7 @@
       toggle-overview = {};
     };
     "Mod+X" = titled "Lock Screen" {
-      spawn-sh = ["${pkgs.elogind}/bin/loginctl lock-session"];
+      spawn-sh = ["${pkgs.systemd}/bin/loginctl lock-session"];
     };
     "Mod+Escape" = titledWith "Toggle Keyboard Shortcuts Inhibit" {allow-inhibiting = false;} {
       toggle-keyboard-shortcuts-inhibit = {};

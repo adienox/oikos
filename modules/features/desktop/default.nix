@@ -1,5 +1,9 @@
 {den, ...}: {
   den.aspects.desktop = {
+    host,
+    user,
+    ...
+  }: {
     includes = let
       asp = den.aspects;
     in [
@@ -52,12 +56,11 @@
     homeManager = {
       pkgs,
       helpers,
-      vars,
       config,
       ...
     }: let
-      homeFiles = vars.paths.homeFiles;
-      scripts = vars.paths.scripts;
+      homeFiles = user.paths.homeFiles;
+      scripts = user.paths.scripts;
     in {
       home.packages = with pkgs; [
         gnome-calculator
@@ -103,7 +106,7 @@
 
       sops.secrets."homelab/karakeep/api-key" = {};
       xdg.configFile."karakeep/config.json".text = builtins.toJSON {
-        url = "https://karakeep.${vars.domain}";
+        url = "https://karakeep.${host.domain}";
         api_key_file = config.sops.secrets."homelab/karakeep/api-key".path;
       };
 

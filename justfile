@@ -8,13 +8,13 @@ _default:
 # rebuild NixOS and switch
 update:
     @just _diff
-    @nh os switch
+    @nh os switch .
 
 # pull updates from git and update
 pull:
     @echo "Pulling changes from git…"
     @git pull
-    @nh os switch
+    @nh os switch .
 
 # build locally and deploy to a remote host (e.g. `just deploy anomaly`)
 deploy host:

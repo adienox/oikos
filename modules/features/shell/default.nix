@@ -35,11 +35,8 @@
     homeManager = {
       pkgs,
       helpers,
-      vars,
       ...
-    }: let
-      homeFiles = vars.paths.homeFiles;
-    in {
+    }: {
       home.packages = with pkgs; [
         ripgrep
         fd

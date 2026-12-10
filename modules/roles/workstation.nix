@@ -7,6 +7,7 @@
       asp.desktop
       asp.audio
       asp.bluetooth
+      asp.bluetooth.autooff
       asp.bluetooth.restore
       asp.keyring
       asp.polkit
@@ -30,11 +31,11 @@
 
           echo "home-manager: replacing existing file $file"
 
+          trash "$file"
+
           DBUS_SESSION_BUS_ADDRESS="unix:path=''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/bus" \
             notify-send -a "Home Manager" -i user-trash \
-              "File replaced" "$short was moved to trash" || true
-
-          trash "$file"
+            "File replaced" "$short was moved to trash" || true
         '';
       });
 

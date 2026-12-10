@@ -1,13 +1,12 @@
-{
+user: {
   pkgs,
   config,
   lib,
   osConfig ? null,
-  vars,
   ...
 }: let
   uwsm = osConfig != null && (osConfig.programs.uwsm.enable or false);
-  notes = vars.paths.notes;
+  notes = user.paths.notes;
   disableApps = names:
     lib.genAttrs names (name: {
       enable = false;

@@ -3,7 +3,10 @@
   inputs,
   ...
 }: {
-  den.hosts.x86_64-linux.anomaly.users.nox = {};
+  den.hosts.x86_64-linux.anomaly = {
+    users.nox = {};
+    syncthing.id = "MN5IMVI-IAALPOH-4G53AYU-5235MYG-TFVXRKN-BEWVW26-7RRQ4EL-CNYSXQK";
+  };
   den.aspects.anomaly = {
     includes = let
       asp = den.aspects;

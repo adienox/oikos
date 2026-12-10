@@ -2,7 +2,6 @@
   den,
   lib,
   inputs,
-  vars,
   ...
 }: {
   imports = [inputs.den.flakeModule];
@@ -20,14 +19,13 @@
   };
 
   den.default.nixos = {
-    system.stateVersion = vars.stateVersion;
+    system.stateVersion = "26.11";
 
     # pass vars to nixos and homeManager
-    _module.args.vars = vars;
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      extraSpecialArgs = {inherit inputs vars;};
+      extraSpecialArgs = {inherit inputs;};
     };
   };
 
@@ -36,7 +34,7 @@
     config,
     ...
   }: {
-    home.stateVersion = vars.stateVersion;
+    home.stateVersion = "26.11";
     _module.args.helpers = import ../libs/helpers.nix {inherit lib config;};
   };
 

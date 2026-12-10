@@ -15,6 +15,7 @@
         android-tools
         scrcpy
         pmbootstrap
+        nixd
       ];
     };
   };

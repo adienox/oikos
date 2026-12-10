@@ -1,9 +1,5 @@
-{
-  den,
-  vars,
-  ...
-}: {
-  den.aspects.homelab = {
+{den, ...}: {
+  den.aspects.homelab = {host, ...}: {
     includes = let
       asp = den.aspects;
     in [
@@ -30,7 +26,7 @@
     ];
 
     nixos.homelab.dns = {
-      zone = vars.domain;
+      zone = host.domain;
       ip = "100.125.152.83";
     };
   };

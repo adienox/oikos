@@ -1,5 +1,5 @@
 {
-  den.aspects.fonts = {
+  den.aspects.fonts = {host, ...}: {
     nixos = {pkgs, ...}: {
       fonts = {
         enableDefaultPackages = true;
@@ -17,12 +17,8 @@
       };
     };
 
-    homeManager = {
-      pkgs,
-      vars,
-      ...
-    }: let
-      fonts = vars.fonts;
+    homeManager = {pkgs, ...}: let
+      fonts = host.fonts;
     in {
       home.packages = with pkgs; [apple-color-emoji];
 
