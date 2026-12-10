@@ -255,4 +255,12 @@
       {place-within-backdrop = true;}
     ];
   }
+
+  {
+    layer-rule._children = [
+      {match._props.namespace = "dms:desktop-widget";}
+      {geometry-corner-radius = 10;}
+      {background-effect.blur = true;}
+    ];
+  }
 ]
