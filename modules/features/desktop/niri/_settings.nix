@@ -108,10 +108,11 @@
         {
           output = {
             _args = ["DP-2"];
+            scale = 1;
             transform = "normal";
-            mode = "2560x1440@144.002";
+            mode = "2560x1440@119.998";
             position._props = {
-              x = 2880;
+              x = 1920;
               y = 0;
             };
             focus-at-startup = {};

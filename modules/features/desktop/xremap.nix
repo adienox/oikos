@@ -50,7 +50,7 @@
           {
             name = "Up/Down";
             mode = "default";
-            application.not = ["emacs"];
+            application.not = ["emacs" "Emacs"];
             remap = {
               "C-j" = "down";
               "C-k" = "up";

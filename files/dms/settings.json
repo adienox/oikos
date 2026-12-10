@@ -990,6 +990,20 @@
         "logWaterAmountMl": 350,
         "showOnOverlay": false
       }
+    },
+    {
+      "id": "dw_1796914636289_mrfgy1kpw",
+      "widgetType": "orgClock",
+      "name": "Org Clock",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "pollSeconds": 60,
+        "deskHeatBackground": 75,
+        "deskHeatWeeks": 17
+      }
     }
   ],
   "touchpadAccelSpeed": 0,
