@@ -1,9 +1,10 @@
-{...}: {
+{den, ...}: {
   den.aspects.niri = {
     includes = [
       ({user, ...}: {
         homeManager.imports = [(import ./_binds.nix user)];
       })
+      den.aspects.niri-workspace-order
     ];
 
     nixos = {
