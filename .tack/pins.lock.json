@@ -30,9 +30,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
-    "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
-    "lastModified": 1796676218,
+    "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+    "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+    "lastModified": 1796912355,
     "public": true
   },
   "dms": {
@@ -48,9 +48,9 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "a0ce41b66b4f5ae7790bd48aa506f74465684232",
-    "narHash": "sha256-Kz7qFw8fuFljxtTsw1CzSHTKetfPS5Dsyq+T4b8oTh8=",
-    "lastModified": 1796846672,
+    "rev": "714c3db769ee2b4d0d4e33d54b27485cb4c8949a",
+    "narHash": "sha256-Qqyzo4WL+UHvIVEPA4M4vbgdUWxS2O6nb3+GMQJO+Rc=",
+    "lastModified": 1796940207,
     "public": true
   },
   "home-manager": {
@@ -93,9 +93,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "1a1580fdca23cb28a98e75784529a189542ab01e",
-    "narHash": "sha256-51FTui4/k5GFl9Zg+sKkLd/wzJeqkpzS8jzzxhT1dms=",
-    "lastModified": 1796859093,
+    "rev": "0837393fc236f9decb96b58db40e637cef852410",
+    "narHash": "sha256-vEeIESsXzY8A7cbv5ZdZ47ManqEcfrxcX6qUUvoxqQU=",
+    "lastModified": 1796906369,
     "public": true
   },
   "nixpkgs": {
@@ -138,9 +138,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "a4c875ce258a07b17596979ad00c7e0d2fa198a9",
-    "narHash": "sha256-wjsmkE2zUPuh1AqOr/VDx/pvX1xvIRwhSlfMtH3ENqw=",
-    "lastModified": 1796850573,
+    "rev": "a9f67a5edbfaba337bd717270e5d85c7c49e8fd3",
+    "narHash": "sha256-uVEvORm2JhJRvbfHFMQiHkyNqYBNg1dl3NWOqi/FcY4=",
+    "lastModified": 1796980526,
     "public": true
   },
   "vicinae-extensions": {
