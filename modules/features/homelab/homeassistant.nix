@@ -18,6 +18,7 @@
           "tailscale"
           "radio_browser"
           "google_translate"
+          "openweathermap"
         ];
 
         themes = with pkgs.home-assistant-themes; [

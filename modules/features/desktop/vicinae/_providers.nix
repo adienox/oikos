@@ -9,7 +9,7 @@
   ...
 }: let
   uwsm = osConfig != null && (osConfig.programs.uwsm.enable or false);
-  notes = user.paths.notes;
+  notes = "${user.paths.notes}/inbox";
   disableApps = names:
     lib.genAttrs names (name: {
       enable = false;
@@ -73,9 +73,9 @@ in {
       "@adienox/org-todos".preferences = {
         editorCommand = "emacsclient -c -F '((name . \"emacs-float\"))' --eval '(+config/open-org-subtree {line} \"{file}\")'";
         todoKeywords = "TODO NEXT PROG WAIT | DONE NOPE";
-        todosFile = "${notes}/inbox/tasks.org";
-        extraFiles = "${notes}/inbox/auto.org";
-        archiveFile = "${notes}/inbox/archive.org";
+        todosFile = "${notes}/tasks.org";
+        extraFiles = "${notes}/auto.org,${notes}/academics.org,${notes}/quickadd.org";
+        archiveFile = "${notes}/archive.org";
       };
     };
     imports = [config.sops.templates."vicinae-secrets.json".path];

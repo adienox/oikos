@@ -79,7 +79,9 @@
     "showKeyHints": false,
     "clockInCommand": "~/.config/scripts/clockin.sh",
     "clockOutCommand": "~/.config/scripts/clockout.sh",
-    "newTaskFile": "~/Documents/notes/inbox/quickadd.org"
+    "newTaskFile": "~/Documents/notes/inbox/quickadd.org",
+    "dailyGoalMinutes": 60,
+    "deskHeatWeeks": 16
   },
   "ccTestTab": {
     "enabled": true,
@@ -124,6 +126,6 @@
     "refreshInterval": 60,
     "sparkyApiKeyFile": "~/.config/sops-nix/secrets/dms/sparky",
     "goalMl": "3500",
-    "logWaterPresets": "180,500,1000"
+    "logWaterPresets": "Mug:500,Bottle:1000,Coffee Sachet:180:60,Coffee Cup:350:60"
   }
 }

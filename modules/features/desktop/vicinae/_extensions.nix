@@ -17,6 +17,7 @@ in {
       process-manager
       wifi-commander
       niri
+      podman
     ]
     ++ (
       let

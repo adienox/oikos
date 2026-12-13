@@ -55,7 +55,7 @@
               PartOf = ["graphical-session.target"];
             };
             Service = {
-              ExecStart = "${user.paths.scripts}/taildrop-watcher.sh ${taildropDir}";
+              ExecStart = "${user.paths.scripts}/service/taildrop-watcher.sh ${taildropDir}";
               Restart = "on-failure";
             };
             Install.WantedBy = ["graphical-session.target"];

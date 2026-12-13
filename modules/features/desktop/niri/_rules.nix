@@ -38,6 +38,18 @@
 
   {
     window-rule._children = [
+      {match._props.app-id = "io.github.nozwock.Packet";}
+
+      {
+        default-column-width.fixed = 500;
+        default-window-height.fixed = 750;
+        open-floating = true;
+      }
+    ];
+  }
+
+  {
+    window-rule._children = [
       {match._props.app-id = "yad";}
 
       {open-floating = true;}
@@ -46,7 +58,7 @@
 
   {
     window-rule._children = [
-      {match._props.app-id = "org\\.kde\\.kdeconnect\\.daemon";}
+      {match._props.app-id = "org.kde.kdeconnect.daemon";}
 
       {
         open-fullscreen = false;
@@ -146,12 +158,9 @@
 
   {
     window-rule._children = [
-      {match._props.app-id = "zen-twilight";}
+      {match._props.app-id = "org.qutebrowser.qutebrowser";}
 
-      {
-        open-on-workspace = "web";
-        opacity = 0.999900;
-      }
+      {open-on-workspace = "web";}
     ];
   }
 

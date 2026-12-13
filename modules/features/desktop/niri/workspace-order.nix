@@ -34,16 +34,18 @@
     };
   in {
     systemd.user.services.niri-workspace-order = {
-      description = "Keep niri named workspace order when outputs change";
-      partOf = ["graphical-session.target"];
-      after = ["graphical-session.target"];
-      wantedBy = ["graphical-session.target"];
-      unitConfig.ConditionEnvironment = "NIRI_SOCKET";
-      serviceConfig = {
+      Unit = {
+        Description = "Keep niri named workspace order when outputs change";
+        PartOf = ["graphical-session.target"];
+        After = ["graphical-session.target"];
+        ConditionEnvironment = "NIRI_SOCKET";
+      };
+      Service = {
         ExecStart = lib.getExe niri-workspace-order;
         Restart = "on-failure";
         RestartSec = 2;
       };
+      Install.WantedBy = ["graphical-session.target"];
     };
   };
 }

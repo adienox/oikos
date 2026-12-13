@@ -1,5 +1,25 @@
 {inputs, ...}: {
   den.aspects.dms = {user, ...}: {
+    nixos = {
+      services.displayManager = {
+        dux-greeter = {
+          enable = true;
+          compositor.name = "niri";
+
+          configHome = "/home/nox";
+
+          logs = {
+            save = true;
+            path = "/tmp/dms-greeter.log";
+          };
+        };
+      };
+
+      security.pam.services.greetd = {
+        fprintAuth = true;
+      };
+    };
+
     homeManager = {
       pkgs,
       helpers,

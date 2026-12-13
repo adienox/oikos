@@ -954,16 +954,16 @@
   "displayPreviousRefreshModes": {
     "niri": {
       "DP-2": {
-        "mode": "2560x1440@144.002"
+        "mode": "2560x1440@119.998"
       },
       "PNP(DHI) DHI-LM27-E331 0x00000001": {
-        "mode": "2560x1440@144.002"
+        "mode": "2560x1440@119.998"
       },
       "PNP(DHI) DHI-LM27-E331": {
-        "mode": "2560x1440@144.002"
+        "mode": "2560x1440@119.998"
       },
       "desc:PNP(DHI) DHI-LM27-E331 0x00000001": {
-        "mode": "2560x1440@144.002"
+        "mode": "2560x1440@119.998"
       }
     }
   },
@@ -1018,7 +1018,7 @@
   "osdWorkspaceEnabled": false,
   "greeterPamExternallyManaged": false,
   "greeterEnableFprint": true,
-  "batteryChargeLimit": 90,
+  "batteryChargeLimit": 100,
   "dashTabs": [
     {
       "id": "overview",
@@ -1055,7 +1055,7 @@
   "batteryLowNotificationType": 1,
   "focusFollowsMouse": 0,
   "touchpadScrollFactor": 1,
-  "batteryScaleToChargeLimit": true,
+  "batteryScaleToChargeLimit": false,
   "batteryScaleAlertThresholds": true,
   "batteryLockTimeout": 120,
   "batteryMonitorTimeout": 0,

@@ -41,7 +41,7 @@
 
         Service = {
           Type = "oneshot";
-          ExecStart = "${pkgs.bash}/bin/bash ${paths.scripts}/wallpaper-git.sh ${paths.wallpapers}";
+          ExecStart = "${pkgs.bash}/bin/bash ${paths.scripts}/service/wallpaper-git.sh ${paths.wallpapers}";
           Environment = ["PATH=${binPath}"];
         };
       };

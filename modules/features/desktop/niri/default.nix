@@ -1,5 +1,5 @@
 {den, ...}: {
-  den.aspects.niri = {
+  den.aspects.niri = {user, ...}: {
     includes = [
       ({user, ...}: {
         homeManager.imports = [(import ./_binds.nix user)];
@@ -8,8 +8,6 @@
     ];
 
     nixos = {
-      services.displayManager.ly.enable = true;
-
       programs = {
         niri.enable = true;
         uwsm = {
@@ -24,10 +22,15 @@
           };
         };
       };
+      # fixing isue caused by uwsm desktop entry not containing
+      # DesktopNames=niri which in turn started nixos-fake-graphical-session.target
+      # which caused uwsm to crash
+      environment.sessionVariables.XDG_CURRENT_DESKTOP = "niri";
     };
 
     homeManager = {
       pkgs,
+      lib,
       helpers,
       ...
     }: {
@@ -46,6 +49,21 @@
       home.file = helpers.mkConfigFile {
         target = ".config/niri/animations.kdl";
         source = ./animations/directional-wipe.kdl;
+      };
+
+      systemd.user.services.niri-refresh-rate = {
+        Unit = {
+          Description = "Lower display refresh rate on low battery";
+          PartOf = ["graphical-session.target"];
+          After = ["graphical-session.target"];
+        };
+        Service = {
+          ExecStart = "${user.paths.scripts}/service/niri-refresh-rate.py";
+          Environment = "PATH=${lib.makeBinPath [pkgs.python3 pkgs.niri pkgs.upower]}";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        Install.WantedBy = ["graphical-session.target"];
       };
     };
   };
