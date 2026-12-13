@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 playerctl -a pause
-
+dms ipc call inhibit enable
 touch ~/.local/share/arete-state/clockin
 
 # Exit if resuming from pause

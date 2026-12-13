@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/org-clock-button-pause"
-
+dms ipc call inhibit disable
 rm ~/.local/share/arete-state/clockin
 
 # Exit if resuming from pause
