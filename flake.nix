@@ -18,12 +18,11 @@
 
   outputs = {self, ...} @ args: let
     inputs = (import ./.tack) {overrides = args.tackOverrides or {};};
-    vars = import ./libs/variables.nix;
   in
     (inputs.nixpkgs.lib.evalModules {
       modules = [(inputs.import-tree ./modules)];
       specialArgs = {
-        inherit inputs self vars;
+        inherit inputs self;
       };
     }).config.flake;
 }
