@@ -9,7 +9,9 @@ in {
         age.keyFile = "/var/lib/sops-nix/key.txt";
       };
     };
+  };
 
+  den.aspects.sops-home = {
     homeManager = {config, ...}: {
       imports = [inputs.sops-nix.homeManagerModules.sops];
       sops = {

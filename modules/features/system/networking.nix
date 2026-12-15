@@ -30,7 +30,6 @@
       firewall = {
         enable = true;
         allowedTCPPorts = [
-          22000 # syncthing
           2222 # sftp
           9300 # packet
         ];

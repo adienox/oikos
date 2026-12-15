@@ -15,6 +15,7 @@
       asp.virtualization.vm
       asp.virtualization.podman
       asp.dev
+      asp.sops-home
     ];
 
     nixos = {

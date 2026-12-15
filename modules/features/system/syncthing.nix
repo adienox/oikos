@@ -22,22 +22,34 @@ in {
     user,
     ...
   }: {
-    homeManager = {config, ...}: {
-      sops.secrets = {
-        "syncthing/${host.hostName}/cert" = {};
-        "syncthing/${host.hostName}/key" = {};
-        "syncthing/password" = {};
+    nixos = {
+      sops.secrets = let
+        opts = {owner = user.userName;};
+      in {
+        "syncthing/${host.hostName}/cert" = opts;
+        "syncthing/${host.hostName}/key" = opts;
+        "syncthing/password" = opts;
       };
+
+      networking.firewall = {
+        allowedTCPPorts = [22000];
+        allowedUDPPorts = [22000];
+      };
+    };
+
+    homeManager = {osConfig, ...}: let
+      secrets = osConfig.sops.secrets;
+    in {
       services.syncthing = {
         enable = true;
 
         guiCredentials = {
           username = user.userName;
-          passwordFile = config.sops.secrets."syncthing/password".path;
+          passwordFile = secrets."syncthing/password".path;
         };
 
-        cert = config.sops.secrets."syncthing/${host.hostName}/cert".path;
-        key = config.sops.secrets."syncthing/${host.hostName}/key".path;
+        cert = secrets."syncthing/${host.hostName}/cert".path;
+        key = secrets."syncthing/${host.hostName}/key".path;
 
         settings.options = {
           localAnnounceEnabled = false;
