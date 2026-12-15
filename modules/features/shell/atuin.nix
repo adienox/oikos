@@ -1,5 +1,9 @@
 {...}: {
   den.aspects.atuin.homeManager = {
+    pkgs,
+    lib,
+    ...
+  }: {
     programs.atuin = {
       enable = true;
       daemon.enable = true;
@@ -29,5 +33,11 @@
         ];
       };
     };
+
+    home.packages = [pkgs.atuin-ai];
+
+    programs.fish.interactiveShellInit = lib.mkAfter ''
+      atuin-ai init fish | source
+    '';
   };
 }

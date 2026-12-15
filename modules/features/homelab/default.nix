@@ -23,6 +23,7 @@
       asp.speedtest
       asp.technitium
       asp.webdav
+      asp.atuin-ai
     ];
 
     nixos.homelab.dns = {
