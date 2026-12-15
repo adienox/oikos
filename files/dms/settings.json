@@ -1068,5 +1068,15 @@
   "displayShowDisconnected": true,
   "matugenTemplateFirefox": true,
   "matugenTemplatePywalfox": true,
-  "matugenTemplateNeovim": false
+  "matugenTemplateNeovim": false,
+  "weatherProviders": [
+    {
+      "id": "openmeteo",
+      "enabled": true
+    },
+    {
+      "id": "metno",
+      "enabled": false
+    }
+  ]
 }

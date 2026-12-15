@@ -69,6 +69,7 @@
         ga = "git add";
         gp = "git push";
         gs = "git status";
+        gl = "git log --oneline";
 
         cls = "clear";
         sudo = "sudo ";

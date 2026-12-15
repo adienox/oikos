@@ -126,6 +126,6 @@
     "refreshInterval": 60,
     "sparkyApiKeyFile": "~/.config/sops-nix/secrets/dms/sparky",
     "goalMl": "3500",
-    "logWaterPresets": "Mug:500,Bottle:1000,Coffee Sachet:180:60,Coffee Cup:350:60"
+    "logWaterPresets": "Mug:500,Bottle:1000,Coffee Sachet:180:60,Coffee Cup:350:60, Coffee Mug:500:60"
   }
 }
