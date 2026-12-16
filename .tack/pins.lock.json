@@ -48,18 +48,18 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "dc26f4aa7f28fab4cc2d11b01af8943aed1461cd",
-    "narHash": "sha256-LWIsKC9vSUwq3R4+hEkBqRzI9UrY6E+OtjVS3Pna8+g=",
-    "lastModified": 1797318311,
+    "rev": "bd3124adbb1d093686cfc5b6811f1a1e600c9f8b",
+    "narHash": "sha256-fS7qEf3TEPtVOCe4zN+R7R+oGydb0PsXrTuMetzYzIs=",
+    "lastModified": 1797386468,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
-    "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
-    "lastModified": 1797319809,
+    "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
+    "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
+    "lastModified": 1797372053,
     "public": true
   },
   "import-tree": {
@@ -138,9 +138,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "7f4e943d12f73dbaae3161105ec8bc9e7133fe2e",
-    "narHash": "sha256-ArrIqa91ZzF+aYcGWresLskyrhBawBksw/Zgpvt20oY=",
-    "lastModified": 1797339270,
+    "rev": "de8cc0734a5007af0559bf03f2a89b85c80ce475",
+    "narHash": "sha256-9aEYac+HcwbQEXKlLrsMQSAC9ImeyZ16mYRNlSGg3uU=",
+    "lastModified": 1797376300,
     "public": true
   },
   "vicinae-extensions": {
