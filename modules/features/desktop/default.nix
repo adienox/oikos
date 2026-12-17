@@ -17,7 +17,7 @@
       asp.gtk
       asp.kdeconnect
       asp.qt
-      asp.qutebrowser
+      asp.zen-browser
       asp.rbw
       asp.session-hooks
       asp.udiskie

@@ -39,15 +39,19 @@
         '';
       };
     in {
-      home.packages = with pkgs; [
-        qutebrowser
-        ungoogled-chromium
-        librewolf
-      ];
-
       home.activation.emudhraDistrust = lib.hm.dag.entryAfter ["writeBoundary"] ''
         run ${emudhra-distrust}/bin/emudhra-distrust
       '';
+
+      xdg.mimeApps.defaultApplications = let
+        browser = "org.qutebrowser.qutebrowser.desktop";
+      in {
+        "text/html" = browser;
+        "x-scheme-handler/http" = browser;
+        "x-scheme-handler/https" = browser;
+        "x-scheme-handler/about" = browser;
+        "x-scheme-handler/unknown" = browser;
+      };
     };
   };
 }

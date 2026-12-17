@@ -15,7 +15,8 @@
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
     "vicinae": "github:vicinaehq/vicinae",
     "vicinae-extensions": "github:vicinaehq/extensions",
-    "xremap": "github:xremap/nix-flake"
+    "xremap": "github:xremap/nix-flake",
+    "zen-browser": "github:0xc000022070/zen-browser-flake"
   },
   "den": {
     "type": "github",
@@ -159,6 +160,15 @@
     "rev": "d62ab7b014e793b9d9a628fd6526c6bd023cb044",
     "narHash": "sha256-qkMYEVhgHMBX1Dp/spn7uSA+Vw7o9nvl6LUe2FmomD8=",
     "lastModified": 1796470725,
+    "public": true
+  },
+  "zen-browser": {
+    "type": "github",
+    "owner": "0xc000022070",
+    "repo": "zen-browser-flake",
+    "rev": "4e50f8583c504ec76f270d7ad481f6e63ada0b30",
+    "narHash": "sha256-MjWVhhPcmJ4XR01ZtWt2qhhk7b/wcNjwQWZZK71N4Xk=",
+    "lastModified": 1797404252,
     "public": true
   }
 }

@@ -50,6 +50,34 @@
 
   {
     window-rule._children = [
+      {match._props.app-id = "zen-twilight";}
+
+      {
+        open-on-workspace = "web";
+        opacity = 0.999900;
+      }
+    ];
+  }
+
+  {
+    window-rule._children = [
+      {
+        match._props = {
+          title = "^Settings$";
+          app-id = "zen-twilight";
+        };
+      }
+
+      {
+        default-column-width.fixed = 1150;
+        default-window-height.fixed = 800;
+        open-floating = true;
+      }
+    ];
+  }
+
+  {
+    window-rule._children = [
       {match._props.app-id = "yad";}
 
       {open-floating = true;}
@@ -251,7 +279,7 @@
       clip-to-geometry = true;
       background-effect = {
         blur = true;
-        xray = false;
+        xray = true;
       };
     };
   }
@@ -270,6 +298,13 @@
       {match._props.namespace = "dms:desktop-widget";}
       {geometry-corner-radius = 10;}
       {background-effect.blur = true;}
+    ];
+  }
+
+  {
+    layer-rule._children = [
+      {match._props.namespace = "vicinae-zone";}
+      {background-effect.xray = false;}
     ];
   }
 ]
