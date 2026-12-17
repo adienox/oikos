@@ -6,7 +6,7 @@
           enable = true;
           compositor.name = "niri";
 
-          configHome = "/home/nox";
+          configHome = user.homeDir;
 
           logs = {
             save = true;
@@ -96,6 +96,7 @@
           systemMonitorPlus.enable = true;
           fullscreenPowerMenu.enable = true;
           smartTimer.enable = true;
+          niriDS.enable = true;
         };
       };
 

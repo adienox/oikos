@@ -127,5 +127,26 @@
     "sparkyApiKeyFile": "~/.config/sops-nix/secrets/dms/sparky",
     "goalMl": "3500",
     "logWaterPresets": "Mug:500,Bottle:1000,Coffee Sachet:180:60,Coffee Cup:350:60, Coffee Mug:500:60"
+  },
+  "shelf": {
+    "enabled": true,
+    "settingsPage": "",
+    "emptyAfterDrop": true,
+    "keepAcrossReboots": true,
+    "autoShots": true,
+    "cloudShare": false,
+    "webSearch": "google"
+  },
+  "fwFanctrl": {
+    "enabled": true
+  },
+  "fanControl": {
+    "enabled": true
+  },
+  "niriDS": {
+    "enabled": false
+  },
+  "displayManager": {
+    "enabled": false
   }
 }
