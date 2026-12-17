@@ -27,6 +27,8 @@
         inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
       ];
 
+      hardware.fw-fanctrl.enable = true;
+
       systemd.sleep.settings.Sleep = {
         AllowSuspendThenHibernate = "yes";
         HibernateDelaySec = "30min";
