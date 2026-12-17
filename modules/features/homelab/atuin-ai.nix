@@ -20,8 +20,8 @@
           {
             alias = "deepseek";
             name = "DeepSeek";
-            description = "DeepSeek v4.1 Flash";
-            model = "deepseek/deepseek-v4.1-flash-1214";
+            description = "DeepSeek Flash Latest";
+            model = "~deepseek/deepseek-flash-latest";
           }
           {
             alias = "sonnet";

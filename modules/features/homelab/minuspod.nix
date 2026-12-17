@@ -13,7 +13,7 @@
         environmentFile = config.sops.templates."minuspod.env".path;
         environment = {
           LLM_PROVIDER = "openrouter";
-          OPENAI_MODEL = "deepseek/deepseek-v4.1-flash";
+          OPENAI_MODEL = "~deepseek/deepseek-flash-latest";
           WHISPER_MODEL = "small";
           WHISPER_DEVICE = "cuda";
           WHISPER_COMPUTE_TYPE = "auto";

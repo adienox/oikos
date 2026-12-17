@@ -1,9 +1,8 @@
 {
-  den.aspects.pi = {user, ...}: {
+  den.aspects.pi = {
     homeManager = {
       pkgs,
       config,
-      helpers,
       ...
     }: {
       programs.pi-coding-agent = {
@@ -11,27 +10,28 @@
         extraPackages = with pkgs; [
           nodejs
           bun
+          ripgrep
+          fd
         ];
-      };
-      sops.secrets."services/pi" = {};
 
-      sops.templates."pi-auth.json".content = builtins.toJSON {
-        openrouter = {
-          type = "api_key";
-          key = config.sops.placeholder."services/pi";
+        mutableSettings = true;
+
+        settings = {
+          defaultProvider = "openrouter";
+          defaultModel = "~deepseek/deepseek-flash-latest";
+          packages = [
+            "npm:pi-ask-user"
+            "npm:pi-notify"
+          ];
+        };
+
+        models.providers.openrouter = {
+          baseUrl = "https://openrouter.ai/api/v1";
+          apiKey = "!cat ${config.sops.secrets."services/pi".path}";
         };
       };
 
-      home.file = helpers.mkSymlinkedFiles [
-        {
-          target = "${config.xdg.configHome}/pi/agent/auth.json";
-          source = config.sops.templates."pi-auth.json".path;
-        }
-        {
-          target = "${config.xdg.configHome}/pi/agent/settings.json";
-          source = "${user.paths.homeFiles}/pi/settings.json";
-        }
-      ];
+      sops.secrets."services/pi" = {};
     };
   };
 }
