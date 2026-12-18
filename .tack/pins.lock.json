@@ -40,18 +40,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "83d492c64041e891cecec09d661da70e71d00f93",
-    "narHash": "sha256-vHWpgtvhaxzwcLhjJ9/ZbW0zItfP4W5VfXVxheklPmw=",
-    "lastModified": 1797534298,
+    "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
+    "narHash": "sha256-fZ/ghRDW7DhYP9y4jI8hvlNP8E4q0AAnp2XG+VDycrc=",
+    "lastModified": 1797622960,
     "public": true
   },
   "dms-plugin": {
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "8b4d178139ba8b4cc1092e6ac85eabb4364819dd",
-    "narHash": "sha256-80zESxWo0ADYEuvn7y7hTMygqRsn+Qk4lMrj7uddjAQ=",
-    "lastModified": 1797510654,
+    "rev": "5454ff2b722977c054766517308e204c7e643402",
+    "narHash": "sha256-dvMikwkTGnmuTYHDBvmWyPM0Ro30xC30KAjQBWm+/Ok=",
+    "lastModified": 1797595493,
     "public": true
   },
   "home-manager": {
@@ -166,9 +166,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "4e50f8583c504ec76f270d7ad481f6e63ada0b30",
-    "narHash": "sha256-MjWVhhPcmJ4XR01ZtWt2qhhk7b/wcNjwQWZZK71N4Xk=",
-    "lastModified": 1797404252,
+    "rev": "2e27449e3ca1550adde849956ac91284d6c13a1b",
+    "narHash": "sha256-N9EsT9fDfc4i9XtcPgtedXXsgvvCHXayUJEZDqlxlEQ=",
+    "lastModified": 1797605202,
     "public": true
   }
 }
