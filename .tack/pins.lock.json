@@ -6,6 +6,7 @@
     "dms-plugin": "github:AvengeMedia/dms-plugin-registry",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:denful/import-tree",
+    "mobile-nixos": "github:adienox/mobile-nixos/alioth-upstream",
     "niri-snap": "github:adienox/niri-snap",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware/master",
@@ -70,6 +71,19 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
+    "public": true
+  },
+  "mobile-nixos": {
+    "type": "github",
+    "owner": "adienox",
+    "repo": "mobile-nixos",
+    "rev": "1926f421e8a7bc4608319993040be11ab82318b9",
+    "narHash": "sha256-gPuu6FMifR1bL4BATLm6q5HZOK1Z9npLpUSjauHJOv4=",
+    "lastModified": 1797672780,
+    "archive": {
+      "hash": "sha256-WwMsxwIhuPWZOQO+zry+qvn9D9Ym1CATiqjPM9/Mdmw=",
+      "outHash": "sha256-BAo/ddhMYJB9edkhYkKcymNALwvuabY2a6xzHcXNHuc="
+    },
     "public": true
   },
   "niri-snap": {
