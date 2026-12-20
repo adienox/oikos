@@ -169,15 +169,20 @@
     window-rule._children = [
       {match._props.app-id = "emacs";}
       {match._props.app-id = "Emacs";}
+
       {match._props.app-id = "spotify";}
-      {match._props.app-id = "org.gnome.Nautilus";}
-      {match._props.app-id = "org.freecad.FreeCAD";}
       {match._props.app-id = "Spotify";}
-      {match._props.app-id = "zen-twilight";}
+
+      {match._props.app-id = "org.freecad.FreeCAD";}
       {match._props.app-id = "org.pipewire.Helvum";}
       {match._props.app-id = "btop.desktop";}
+
+      {match._props.app-id = "mpv";}
+      {match._props.app-id = "org.gnome.Nautilus";}
       {match._props.app-id = "dev.duxlabs.calendar";}
       {match._props.app-id = "dev.duxlabs.files";}
+
+      {match._props.app-id = "zen-twilight";}
       {match._props.app-id = "org.qutebrowser.qutebrowser";}
 
       {open-maximized = true;}
@@ -230,6 +235,7 @@
   {
     window-rule._children = [
       {match._props.app-id = "spotify";}
+      {match._props.app-id = "mpv";}
       {match._props.app-id = "dev.duxlabs.calendar";}
 
       {open-on-workspace = "media";}
