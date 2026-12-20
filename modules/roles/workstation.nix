@@ -16,6 +16,7 @@
       asp.virtualization.podman
       asp.dev
       asp.sops-home
+      asp.wireshark
     ];
 
     nixos = {

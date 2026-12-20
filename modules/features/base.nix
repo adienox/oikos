@@ -11,7 +11,6 @@
       asp.nix
       asp.security
       asp.tailscale
-      asp.wireshark
       asp.ssh
       asp.passwords
     ];
