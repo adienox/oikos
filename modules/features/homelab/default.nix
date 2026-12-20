@@ -14,16 +14,12 @@
       asp.minuspod
       asp.n8n
       asp.ntfy
-      asp.piped
       asp.prowlarr
       asp.qbittorrent
       asp.radicale
-      asp.redlib
-      asp.rmab
       asp.speedtest
       asp.technitium
       asp.webdav
-      asp.atuin-ai
     ];
 
     nixos.homelab.dns = {

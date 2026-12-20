@@ -7,7 +7,6 @@
       asp.shell
       asp.homelab
       asp.virtualization.podman
-      asp.virtualization.quadlet
     ];
 
     nixos = {

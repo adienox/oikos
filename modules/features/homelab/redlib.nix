@@ -1,8 +1,21 @@
 {den, ...}: {
-  den.aspects.redlib = {
-    includes = [den.aspects.virtualization.quadlet];
+  den.aspects.redlib = {user, ...}: {
+    includes = [den.aspects.virtualization.quadlet-rootless];
 
     nixos = {config, ...}: {
+      sops.secrets."containers/redlib" = {};
+
+      sops.templates."redlib.env" = {
+        owner = user.userName;
+        content = ''
+          REDLIB_REDDIT_COOKIE=${config.sops.placeholder."containers/redlib"}
+        '';
+      };
+
+      homelab.dns.hosts.redlib = 9090;
+    };
+
+    homeManager = {osConfig, ...}: {
       virtualisation.quadlet.containers.redlib = {
         autoStart = true;
         containerConfig = {
@@ -10,13 +23,11 @@
           publishPorts = ["9090:8080"];
           user = "nobody";
 
+          environmentFiles = [osConfig.sops.templates."redlib.env".path];
+
           readOnly = true;
           noNewPrivileges = true;
           dropCapabilities = ["all"];
-
-          volumes = [
-            "${config.sops.secrets."containers/redlib".path}:/cookie:ro"
-          ];
 
           environments = {
             # Instance-specific settings
@@ -24,7 +35,6 @@
             REDLIB_BANNER = "";
             REDLIB_ROBOTS_DISABLE_INDEXING = "off";
             REDLIB_PUSHSHIFT_FRONTEND = "undelete.pullpush.io";
-            REDLIB_REDDIT_COOKIE_FILE = "/cookie";
             REDLIB_STALE_CACHE_MB = "32";
             REDLIB_STALE_CACHE_MAX_AGE = "360";
             REDLIB_ENABLE_SCRAPE_FALLBACK = "on";
@@ -62,14 +72,6 @@
         };
         serviceConfig.TimeoutStartSec = "60";
       };
-
-      sops.secrets."containers/redlib" = {
-        owner = "nobody";
-        mode = "0400";
-        restartUnits = ["redlib.service"];
-      };
-
-      homelab.dns.hosts.redlib = 9090;
     };
   };
 }

@@ -1,8 +1,23 @@
-{
-  den.aspects.atuin-ai = {
-    nixos = {
-      config,
+{den, ...}: {
+  den.aspects.atuin-ai = {user, ...}: {
+    includes = [den.aspects.virtualization.quadlet-rootless];
+
+    nixos = {config, ...}: {
+      sops.secrets."homelab/atuin-ai" = {};
+
+      sops.templates."atuin-ai.env" = {
+        owner = user.userName;
+        content = ''
+          OPENROUTER_API_KEY=${config.sops.placeholder."homelab/atuin-ai"}
+        '';
+      };
+
+      homelab.dns.hosts.atuin-ai = 3838;
+    };
+
+    homeManager = {
       pkgs,
+      osConfig,
       ...
     }: let
       tomlFormat = pkgs.formats.toml {};
@@ -20,8 +35,8 @@
           {
             alias = "deepseek";
             name = "DeepSeek";
-            description = "DeepSeek Flash Latest";
-            model = "~deepseek/deepseek-flash-latest";
+            description = "DeepSeek v4.1 Flash";
+            model = "deepseek/deepseek-v4.1-flash-1214";
           }
           {
             alias = "sonnet";
@@ -38,11 +53,6 @@
         ];
       };
     in {
-      sops.secrets."homelab/atuin-ai" = {};
-      sops.templates."atuin-ai.env".content = ''
-        OPENROUTER_API_KEY=${config.sops.placeholder."homelab/atuin-ai"}
-      '';
-
       virtualisation.quadlet.containers.atuin-ai = {
         autoStart = true;
 
@@ -50,7 +60,7 @@
           image = "ghcr.io/atuinsh/atuin-ai-server:latest";
           publishPorts = ["127.0.0.1:3838:8080"];
           volumes = ["${configFile}:/etc/atuin-ai/config.toml:ro"];
-          environmentFiles = [config.sops.templates."atuin-ai.env".path];
+          environmentFiles = [osConfig.sops.templates."atuin-ai.env".path];
         };
 
         serviceConfig = {
@@ -59,8 +69,6 @@
           TimeoutStartSec = 300;
         };
       };
-
-      homelab.dns.hosts.atuin-ai = 3838;
     };
   };
 }

@@ -1,6 +1,6 @@
 {den, ...}: {
   den.aspects.passwords = {
-    includes = [den.aspects.sops den.aspects.passwords-users];
+    includes = [den.aspects.sops];
 
     nixos = {
       config,
@@ -18,7 +18,9 @@
     };
   };
 
-  # separate child: this module is emitted once per user, so it only holds user bits
+  # separate child: this module is emitted once per user, so it only holds user
+  # bits. Include it on the users that should have a login password (e.g. nox),
+  # not on service users like svc.
   den.aspects.passwords-users.nixos = {
     config,
     lib,

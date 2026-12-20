@@ -15,7 +15,6 @@
 
   den.schema.user = {
     classes = lib.mkDefault ["homeManager"];
-    includes = [den.batteries.host-aspects];
   };
 
   den.default.nixos = {
@@ -41,5 +40,10 @@
   den.aspects.overlays.os.nixpkgs.overlays = [
     (import ../overlays)
   ];
-  den.schema.host.includes = [den.aspects.overlays];
+  den.schema.host.includes = [
+    den.aspects.overlays
+    # Let hosts receive their users' own host-class output (`nixos`). Needed so
+    # the `svc` user's rootless aspects can deliver sops/tmpfiles/DNS to the host.
+    den.batteries.user-aspects
+  ];
 }

@@ -21,9 +21,20 @@
       provides.to-users.user.extraGroups = ["libvirtd"];
     };
 
-    quadlet.nixos = {
-      imports = [inputs.quadlet-nix.nixosModules.quadlet];
-      virtualisation.quadlet.enable = true;
+    quadlet = {
+      nixos = {
+        imports = [inputs.quadlet-nix.nixosModules.quadlet];
+        virtualisation.quadlet.enable = true;
+      };
+      provides.to-users.user.linger = true;
+    };
+
+    # Rootless quadlets, run from a user's home-manager systemd instance.
+    # The system module above is still required: it enables podman and the
+    # systemd user generator that reads ~/.config/containers/systemd.
+    quadlet-rootless = {
+      includes = [den.aspects.virtualization.quadlet];
+      homeManager.imports = [inputs.quadlet-nix.homeManagerModules.quadlet];
     };
 
     podman = {

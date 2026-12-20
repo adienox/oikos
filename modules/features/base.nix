@@ -10,7 +10,6 @@
       asp.networking
       asp.nix
       asp.security
-      asp.syncthing
       asp.tailscale
       asp.wireshark
       asp.ssh
