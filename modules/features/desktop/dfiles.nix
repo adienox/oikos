@@ -11,5 +11,7 @@
 
       portal.enable = true;
     };
+
+    xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = ["dfiles" "gtk"];
   };
 }

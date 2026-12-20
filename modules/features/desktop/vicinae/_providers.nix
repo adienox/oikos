@@ -90,7 +90,7 @@ in {
         };
         "@semyon_surkov/freshrss".preferences = {
           baseUrl = "https://rss.${host.domain}";
-          username = "adienox";
+          username = "nox";
           apiPassword = config.sops.placeholder."services/freshrss";
         };
       };

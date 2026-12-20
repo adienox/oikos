@@ -139,7 +139,7 @@
           }
           {
             target = ".face";
-            source = "${homeFiles}/assets/profile.png";
+            source = "${homeFiles}/assets/avatar.png";
           }
         ];
       };
