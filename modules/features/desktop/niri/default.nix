@@ -65,6 +65,21 @@
         };
         Install.WantedBy = ["graphical-session.target"];
       };
+
+      systemd.user.services.niri-pip-stack = {
+        Unit = {
+          Description = "Keep pip windows in tidy corner columns.";
+          PartOf = ["graphical-session.target"];
+          After = ["graphical-session.target"];
+        };
+        Service = {
+          ExecStart = "${user.paths.scripts}/service/niri-pip-stack.py";
+          Environment = "PATH=${lib.makeBinPath [pkgs.python3 pkgs.niri]}";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        Install.WantedBy = ["graphical-session.target"];
+      };
     };
   };
 }
