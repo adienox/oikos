@@ -1,8 +1,13 @@
 {
   den.aspects.firefox = {
     homeManager = {
+      pkgs,
+      inputs,
+      ...
+    }: {
       programs.firefox = {
         enable = true;
+        nativeMessagingHosts = [inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default];
         profiles.default.search = {
           force = true;
           default = "brave";

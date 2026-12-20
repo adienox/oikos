@@ -15,6 +15,7 @@
     "zen.workspaces.show-workspace-indicator" = false;
 
     "devtools.debugger.remote-enabled" = true;
+    "widget.gtk.rounded-bottom-corners.enabled" = false; # reduce power consumption
 
     # Ctrl Tab Mod
     "psu.better_ctrltab.roundness" = "12px";

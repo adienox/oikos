@@ -1,6 +1,10 @@
 {
   den.aspects.zen-browser = {host, ...}: {
-    homeManager = {inputs, ...}: {
+    homeManager = {
+      pkgs,
+      inputs,
+      ...
+    }: {
       imports = [
         inputs.zen-browser.homeModules.twilight
         ./_search.nix
@@ -10,7 +14,7 @@
 
       programs.zen-browser = {
         enable = true;
-
+        nativeMessagingHosts = [inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default];
         env = {
           GTK_THEME = "Adwaita";
         };
@@ -47,11 +51,32 @@
             "ad97bb70-0066-4e42-9b5f-173a5e42c6fc" # SuperPins
             "b51ff956-6aea-47ab-80c7-d6c047c0d510" # Disable Status Bar
             "c8d9e6e6-e702-4e15-8972-3596e57cf398" # Zen Back Forward
-            "72f8f48d-86b9-4487-acea-eb4977b18f21" # Better CtrlTab Panel
           ];
 
           userChrome = builtins.readFile ./userChrome.css;
         };
+      };
+
+      xdg.mimeApps.defaultApplications = let
+        browser = "zen-twilight.desktop";
+      in {
+        "text/html" = browser;
+        "text/xml" = browser;
+        "application/xhtml+xml" = browser;
+        "application/xml" = browser;
+        "application/vnd.mozilla.xul+xml" = browser;
+        "application/x-extension-htm" = browser;
+        "application/x-extension-html" = browser;
+        "application/x-extension-shtml" = browser;
+        "application/x-extension-xhtml" = browser;
+        "application/x-extension-xht" = browser;
+        "application/x-xpinstall" = browser;
+        "x-scheme-handler/http" = browser;
+        "x-scheme-handler/https" = browser;
+        "x-scheme-handler/ftp" = browser;
+        "x-scheme-handler/chrome" = browser;
+        "x-scheme-handler/about" = browser;
+        "x-scheme-handler/unknown" = browser;
       };
     };
   };

@@ -18,7 +18,7 @@ user: {
       spawn-sh = [emacs];
     };
     "Mod+W" = titled "Open Browser" {
-      spawn = ["qutebrowser"];
+      spawn = ["zen-twilight"];
     };
     "Mod+D" = titled "Open Dired" {
       spawn-sh = ["dired"];

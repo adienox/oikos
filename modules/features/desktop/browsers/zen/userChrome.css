@@ -10,7 +10,7 @@
     #browser:has(#urlbar[open][zen-floating-urlbar="true"]) .browserContainer {
         pointer-events: none;
         filter: blur(10px) brightness(70%) saturate(50%) opacity(70%) !important;
-        scale: 1.1 !important;
+        scale: 0.98 !important;
     }
 
     #browser .browserContainer {

@@ -23,6 +23,11 @@
         modifiers.control = true;
       }
       {
+        id = "printKb";
+        key = "p";
+        modifiers.alt = true;
+      }
+      {
         id = "key_newNavigatorTab";
         key = " ";
         modifiers.control = true;
@@ -34,12 +39,12 @@
       {
         id = "zen-workspace-backward";
         key = "[";
-        modifiers.alt = true;
+        modifiers.control = true;
       }
       {
         id = "zen-workspace-forward";
         key = "]";
-        modifiers.alt = true;
+        modifiers.control = true;
       }
       {
         id = "key_reload";
@@ -55,15 +60,10 @@
         };
       }
     ];
-    # In order to avoid breaking changes here, sometimes when you upgrade you
-    # should be asked to bump this version
-    keyboardShortcutsVersion = 21;
   };
 }
-# Find shortcut IDs in ~/.config/zen/default/zen-keyboard-shortcuts.json
-# Get version from about:config -> zen.keyboard.shortcuts.version
-# Activation fails if version changes (prevents silent breakage).
-#
-# Use this command:
-# jq -c '.shortcuts[] | {id, key, keycode, action}' ~/.config/zen/default/zen-keyboard-shortcuts.json | fzf
-
+# Finding a shortcut id: change the shortcut once in about:keyboard, then
+# read the entry it produced:
+#   jq . ~/.config/zen/default/customKeys.json
+# Reset it there afterwards if you only wanted the id. Zen's own ids are the
+# `zen-*` ones; Firefox's are `key_*` / `*Kb`.
