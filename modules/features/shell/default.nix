@@ -47,6 +47,9 @@
         herdr
         herdr-core
         file
+        ddgr
+        fzf
+        terminal-browser
       ];
 
       home.file = helpers.mkFiles {
