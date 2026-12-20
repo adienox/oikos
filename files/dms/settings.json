@@ -183,6 +183,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -190,10 +191,12 @@
       "smartAutoHide": true,
       "useOverlayLayer": false,
       "editOnRightClick": true,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -289,7 +292,8 @@
       "w": 4,
       "h": 1,
       "col": 0,
-      "row": 1
+      "row": 1,
+      "sliderStyle": "default"
     },
     {
       "id": "brightnessSlider",
@@ -298,31 +302,8 @@
       "w": 4,
       "h": 1,
       "col": 4,
-      "row": 1
-    },
-    {
-      "id": "wifi",
-      "enabled": true,
-      "w": 2,
-      "h": 1,
-      "col": 0,
-      "row": 2
-    },
-    {
-      "id": "bluetooth",
-      "enabled": true,
-      "w": 2,
-      "h": 1,
-      "col": 2,
-      "row": 2
-    },
-    {
-      "id": "audioInput",
-      "enabled": true,
-      "w": 2,
-      "h": 1,
-      "col": 4,
-      "row": 2
+      "row": 1,
+      "sliderStyle": "default"
     },
     {
       "id": "audioOutput",
@@ -331,14 +312,6 @@
       "h": 1,
       "col": 6,
       "row": 2
-    },
-    {
-      "id": "nightMode",
-      "enabled": true,
-      "w": 2,
-      "h": 1,
-      "col": 0,
-      "row": 3
     },
     {
       "id": "plugin_dankKDEConnect",
@@ -407,6 +380,38 @@
       "col": 5.5,
       "row": 5,
       "small": true
+    },
+    {
+      "id": "wifi",
+      "enabled": true,
+      "w": 2,
+      "h": 1,
+      "col": 0,
+      "row": 2
+    },
+    {
+      "id": "nightMode",
+      "enabled": true,
+      "w": 2,
+      "h": 1,
+      "col": 0,
+      "row": 3
+    },
+    {
+      "id": "bluetooth",
+      "enabled": true,
+      "w": 2,
+      "h": 1,
+      "col": 2,
+      "row": 2
+    },
+    {
+      "id": "audioInput",
+      "enabled": true,
+      "w": 2,
+      "h": 1,
+      "col": 4,
+      "row": 2
     }
   ],
   "scrollTitleEnabled": false,
@@ -489,8 +494,7 @@
     "media": {
       "animatedArt": true,
       "titleFont": "display",
-      "artStyle": "rounded",
-      "panelRows": 5
+      "artStyle": "rounded"
     },
     "calendar": {
       "weekends": true
@@ -550,14 +554,13 @@
           "col": 1,
           "row": 2
         }
-      ],
-      "panelRows": 5
+      ]
     },
     "wallpaper": {
-      "layout": "carousel",
+      "panelRows": 5,
       "filename": false,
       "rows": 5,
-      "panelRows": 5
+      "layout": "carousel"
     },
     "battery": {
       "style": "outline",
@@ -691,7 +694,7 @@
           "id": "focusedWindow",
           "enabled": true,
           "focusedWindowSize": 0,
-          "focusedWindowCompactMode": true
+          "focusedWindowShowAppName": false
         },
         {
           "id": "fwFanctrl",
@@ -827,7 +830,7 @@
           "id": "focusedWindow",
           "enabled": true,
           "focusedWindowSize": 0,
-          "focusedWindowCompactMode": true
+          "focusedWindowShowAppName": false
         },
         {
           "id": "privacyIndicator",
@@ -863,7 +866,8 @@
           "enabled": false,
           "showBatteryPercentOnlyOnBattery": true,
           "showBatteryTime": true,
-          "batteryStyle": "icon"
+          "batteryStyle": "icon",
+          "batteryDirection": "vertical"
         },
         {
           "id": "controlCenterButton",
@@ -962,24 +966,8 @@
   "frameRounding": 12,
   "frameShowOnOverview": true,
   "frameBarInsetPadding": 8,
-  "configVersion": 42,
+  "configVersion": 52,
   "bluetoothMprisEnabled": false,
-  "displayPreviousRefreshModes": {
-    "niri": {
-      "DP-2": {
-        "mode": "2560x1440@119.998"
-      },
-      "PNP(DHI) DHI-LM27-E331 0x00000001": {
-        "mode": "2560x1440@119.998"
-      },
-      "PNP(DHI) DHI-LM27-E331": {
-        "mode": "2560x1440@119.998"
-      },
-      "desc:PNP(DHI) DHI-LM27-E331 0x00000001": {
-        "mode": "2560x1440@119.998"
-      }
-    }
-  },
   "lockPamExternallyManaged": false,
   "enableFprint": true,
   "blurWallpaperOnOverview": false,
@@ -1016,6 +1004,19 @@
         "pollSeconds": 60,
         "deskHeatBackground": 75,
         "deskHeatWeeks": 17
+      }
+    },
+    {
+      "id": "dw_1797598708353_6rt3evw9m",
+      "widgetType": "journalCalendar",
+      "name": "Journal Calendar",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "openCommand": "~/.config/scripts/emacs-frame emacs-float {file}",
+        "newCommand": "~/.config/scripts/emacs-frame emacs-float denote-journal-new-or-existing-entry"
       }
     }
   ],
@@ -1092,5 +1093,8 @@
       "enabled": false
     }
   ],
-  "displayProfileAutoSelect": false
+  "displayProfileAutoSelect": false,
+  "terminalPalette": "default",
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }

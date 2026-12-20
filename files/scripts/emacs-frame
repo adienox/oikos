@@ -28,6 +28,10 @@ until emacsclient -e t >/dev/null 2>&1; do
 done
 
 if [ -n "$CMD" ]; then
+    if [ -f "$CMD" ]; then
+        emacsclient -c -n -F "$FRAME_PARAMS" "$CMD"
+        exit $?
+    fi
     case "$CMD" in
         "("*) EXPR="$CMD" ;;
         *)    EXPR="(call-interactively #'$CMD)" ;;

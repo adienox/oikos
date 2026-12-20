@@ -81,7 +81,8 @@
     "clockOutCommand": "~/.config/scripts/clockout.sh",
     "newTaskFile": "~/Documents/notes/inbox/quickadd.org",
     "dailyGoalMinutes": 60,
-    "deskHeatWeeks": 16
+    "deskHeatWeeks": 16,
+    "cancelKeyword": "NOPE"
   },
   "ccTestTab": {
     "enabled": true,
@@ -148,5 +149,8 @@
   },
   "displayManager": {
     "enabled": false
+  },
+  "journalCalendar": {
+    "enabled": true
   }
 }
