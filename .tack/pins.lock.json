@@ -7,6 +7,7 @@
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:denful/import-tree",
     "mobile-nixos": "github:adienox/mobile-nixos/alioth-upstream",
+    "neomacs": "github:eval-exec/neomacs?rev=d6238c5ca17b98f24f92299edfa764241fb9f4c2",
     "niri-snap": "github:adienox/niri-snap",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware/master",
@@ -84,6 +85,15 @@
       "hash": "sha256-WwMsxwIhuPWZOQO+zry+qvn9D9Ym1CATiqjPM9/Mdmw=",
       "outHash": "sha256-BAo/ddhMYJB9edkhYkKcymNALwvuabY2a6xzHcXNHuc="
     },
+    "public": true
+  },
+  "neomacs": {
+    "type": "github",
+    "owner": "eval-exec",
+    "repo": "neomacs",
+    "rev": "d6238c5ca17b98f24f92299edfa764241fb9f4c2",
+    "narHash": "sha256-sBJXLBw6elJyszpnnmMAwqfo2SLfiUZPBctpDLJueGk=",
+    "lastModified": 1797741101,
     "public": true
   },
   "niri-snap": {
