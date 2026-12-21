@@ -70,6 +70,7 @@
       common = {
         autoStart = true;
         containerConfig = {
+          autoUpdate = "registry";
           networks = [networks.piped.ref];
         };
         serviceConfig = {

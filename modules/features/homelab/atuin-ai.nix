@@ -58,6 +58,7 @@
 
         containerConfig = {
           image = "ghcr.io/atuinsh/atuin-ai-server:latest";
+          autoUpdate = "registry";
           publishPorts = ["127.0.0.1:3838:8080"];
           volumes = ["${configFile}:/etc/atuin-ai/config.toml:ro"];
           environmentFiles = [osConfig.sops.templates."atuin-ai.env".path];

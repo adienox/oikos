@@ -20,6 +20,7 @@
         autoStart = true;
         containerConfig = {
           image = "ghcr.io/nachtalb/redlib:latest";
+          autoUpdate = "registry";
           publishPorts = ["9090:8080"];
           user = "nobody";
 

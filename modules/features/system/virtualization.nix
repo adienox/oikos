@@ -35,6 +35,7 @@
     quadlet-rootless = {
       includes = [den.aspects.virtualization.quadlet];
       homeManager.imports = [inputs.quadlet-nix.homeManagerModules.quadlet];
+      homeManager.virtualisation.quadlet.autoUpdate.enable = true;
     };
 
     podman = {

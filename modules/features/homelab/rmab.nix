@@ -41,6 +41,7 @@
         containerConfig = {
           name = "readmeabook";
           image = "ghcr.io/kikootwo/readmeabook:latest";
+          autoUpdate = "registry";
           publishPorts = ["3030:3030"];
 
           environments = {
