@@ -32,6 +32,7 @@
       pkgs,
       lib,
       helpers,
+      config,
       ...
     }: {
       imports = [./_settings.nix];
@@ -46,9 +47,19 @@
         enableDefaultConfig = true;
       };
 
-      home.file = helpers.mkConfigFile {
-        target = ".config/niri/animations.kdl";
-        source = ./animations/directional-wipe.kdl;
+      home.file = helpers.mkFiles {
+        copied = [
+          {
+            target = ".config/niri/animations.kdl";
+            source = ./animations/directional-wipe.kdl;
+          }
+        ];
+        symlinked = [
+          {
+            target = ".config/niri/late-rules.json";
+            source = "${user.paths.homeFiles}/niri/late-rules.json";
+          }
+        ];
       };
 
       systemd.user.services.niri-refresh-rate = {
@@ -75,6 +86,21 @@
         Service = {
           ExecStart = "${user.paths.scripts}/service/niri-pip-stack.py";
           Environment = "PATH=${lib.makeBinPath [pkgs.python3 pkgs.niri]}";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        Install.WantedBy = ["graphical-session.target"];
+      };
+
+      systemd.user.services.niri-late-rules = {
+        Unit = {
+          Description = "Apply niri window rules after titles settle.";
+          PartOf = ["graphical-session.target"];
+          After = ["graphical-session.target"];
+        };
+        Service = {
+          ExecStart = "${user.paths.scripts}/service/niri-late-rules.py ${config.xdg.configHome}/niri/late-rules.json";
+          Environment = "PATH=${lib.makeBinPath [pkgs.python3]}";
           Restart = "on-failure";
           RestartSec = 5;
         };

@@ -1,0 +1,14 @@
+[
+  {
+    "app_id": "^zen-twilight$",
+    "title": "^WhatsApp call — Zen Twilight$",
+    "floating": true,
+    "width": 385,
+    "height": 690,
+    "position": {
+      "relative_to": "top-right",
+      "x": 5,
+      "y": 5
+    }
+  }
+]
