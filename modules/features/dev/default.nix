@@ -16,6 +16,7 @@
         scrcpy
         pmbootstrap
         nixd
+        python3
       ];
     };
   };

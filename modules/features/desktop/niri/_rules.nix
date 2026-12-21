@@ -78,6 +78,28 @@
 
   {
     window-rule._children = [
+      {
+        match._props = {
+          title = "^WhatsApp call — Zen Twilight$";
+          app-id = "zen-twilight";
+        };
+      }
+
+      {
+        default-column-width.fixed = 483;
+        default-window-height.fixed = 808;
+        open-floating = true;
+        default-floating-position._props = {
+          relative-to = "top-right";
+          x = 5;
+          y = 5;
+        };
+      }
+    ];
+  }
+
+  {
+    window-rule._children = [
       {match._props.app-id = "yad";}
 
       {open-floating = true;}
@@ -223,6 +245,17 @@
 
   {
     window-rule._children = [
+      {match._props.app-id = "mpv";}
+
+      {
+        open-fullscreen = true;
+        open-on-workspace = "media";
+      }
+    ];
+  }
+
+  {
+    window-rule._children = [
       {match._props.title = "^emacs-journal$";}
 
       {
@@ -235,7 +268,6 @@
   {
     window-rule._children = [
       {match._props.app-id = "spotify";}
-      {match._props.app-id = "mpv";}
       {match._props.app-id = "dev.duxlabs.calendar";}
 
       {open-on-workspace = "media";}

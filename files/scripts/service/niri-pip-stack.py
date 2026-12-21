@@ -3,11 +3,13 @@
 
 - New PiP windows are stacked top-to-bottom in the corner column; when a
   column is full a new column starts next to it.
-- Drag a PiP window across the middle of the screen to move it between the
-  right and left stacks (it snaps to that side's edge). Drag within a side
-  to pick the column and vertical slot. Once you let go (position stable
-  for SETTLE seconds) everything re-packs.
-- When you switch workspaces, PiP windows follow you onto the active
+- Other floating windows are left alone until you drop one into an existing
+  stack column; it then joins that column and is managed like a PiP.
+- Drag a stacked window across the middle of the screen to move it between
+  the right and left stacks (it snaps to that side's edge). Drag within a
+  side to pick the column and vertical slot. Once you let go (position
+  stable for SETTLE seconds) everything re-packs.
+- When you switch workspaces, stacked windows follow you onto the active
   workspace of their monitor so they stay visible.
 - Closing a window re-flows the rest.
 
@@ -44,6 +46,7 @@ TOP_RESERVED = 0         # extra px to keep clear at the top
 BOTTOM_RESERVED = 0      # extra px to keep clear at the bottom
 SETTLE = 0.06            # seconds of quiet before a drop is committed
 DRAG_THRESHOLD = 6       # px a window must be off its slot to count as dragged
+CORNER_TOLERANCE = 60    # px from the corner for seeding an empty stack
 # ---------------------------------------------------------------------------
 
 EVENTS_THAT_MATTER = (
@@ -305,8 +308,24 @@ def sig_of(p):
             p["x_anchor"], round(p["x_adj"]), p["y_anchor"], round(p["y_adj"]))
 
 
+def at_empty_corner(pos, size, out_w, out_h, r):
+    """Whether a window is placed in an empty corner stack on either side."""
+    x, y = pos
+    ww, wh = size
+    right = r.get("right") if r.get("right") is not None else out_w - MARGIN
+    left = r.get("left") if r.get("left") is not None else MARGIN
+    hdist = min(abs((x + ww) - right), abs(x - left))
+    if CORNER.startswith("top"):
+        edge = r.get("top") if r.get("top") is not None else MARGIN
+        vdist = abs(y - edge)
+    else:
+        edge = r.get("bottom") if r.get("bottom") is not None else out_h - MARGIN
+        vdist = abs((y + wh) - edge)
+    return hdist <= CORNER_TOLERANCE and vdist <= CORNER_TOLERANCE
+
+
 def col_centers(cols, by_id, out_w):
-    """Approximate column centres (full-output frame) for drop targeting."""
+    """Approximate column x spans (full-output frame) for drop targeting."""
     info = []
     right_edge = left_edge = MARGIN
     for col in cols:
@@ -318,7 +337,12 @@ def col_centers(cols, by_id, out_w):
         else:
             x_left = left_edge
             left_edge += width + GAP
-        info.append((side, x_left + width / 2))
+        info.append({
+            "side": side,
+            "center": x_left + width / 2,
+            "left": x_left,
+            "right": x_left + width,
+        })
     return info
 
 
@@ -339,9 +363,9 @@ def drop_window(cols, wid, by_id, out_w, col_info):
         if wid in c["wins"]:
             c["wins"].remove(wid)
 
-    candidates = [k for k, info in enumerate(col_info) if info[0] == side]
+    candidates = [k for k, info in enumerate(col_info) if info["side"] == side]
     if candidates:
-        target = min(candidates, key=lambda k: abs(cx - col_info[k][1]))
+        target = min(candidates, key=lambda k: abs(cx - col_info[k]["center"]))
     else:
         cols.append({"side": side, "wins": []})
         target = len(cols) - 1
@@ -363,27 +387,39 @@ def relayout():
     workspaces = {ws["id"]: ws for ws in client().query("Workspaces")}
     outputs = client().query("Outputs")
 
-    # The active workspace of each output, so PiP windows can follow the user.
+    # The active workspace of each output, so stacked windows can follow.
     active_by_output = {}
     for ws in workspaces.values():
         if ws.get("is_active") and ws.get("output"):
             active_by_output[ws["output"]] = ws
 
+    known_managed = {i for cols in columns.values()
+                     for c in cols for i in c["wins"]}
+
+    # Gather floating windows. PiPs and windows already in a stack follow
+    # the active workspace; other floating windows are only considered as
+    # adoption candidates while on their output's active workspace.
     per_output = {}
     for w in windows:
-        if not is_pip(w) or not size_of(w):
+        if not w.get("is_floating") or not size_of(w):
             continue
+        wid = w["id"]
         ws = workspaces.get(w.get("workspace_id"))
         if not ws or not ws.get("output"):
             continue
         out = ws["output"]
+        pip = is_pip(w)
+        managed = wid in known_managed
         target_ws = active_by_output.get(out)
-        if target_ws and target_ws["id"] != ws["id"]:
-            move_to_workspace(w["id"], target_ws)
-        per_output.setdefault(out, {})[w["id"]] = {
-            "size": size_of(w), "pos": pos_of(w)}
+        on_active = not target_ws or target_ws["id"] == ws["id"]
+        if not pip and not managed and not on_active:
+            continue
+        if (pip or managed) and not on_active:
+            move_to_workspace(wid, target_ws)
+        per_output.setdefault(out, {})[wid] = {
+            "size": size_of(w), "pos": pos_of(w), "pip": pip}
 
-    # forget windows that are gone / left an output
+    # forget windows that are gone / left an output / stopped floating
     for out_name in list(columns):
         alive = set(per_output.get(out_name, {}))
         columns[out_name] = [
@@ -391,40 +427,68 @@ def relayout():
             for c in columns[out_name]
         ]
         columns[out_name] = [c for c in columns[out_name] if c["wins"]]
-        if not columns[out_name] and out_name not in per_output:
+        if not columns[out_name]:
             del columns[out_name]
-    live_ids = {i for d in per_output.values() for i in d}
-    for d in (expected, sizes, placed):
-        for i in list(d):
-            if i not in live_ids:
-                del d[i]
 
-    for out_name, by_id in per_output.items():
+    for out_name, all_by_id in per_output.items():
         logical = (outputs.get(out_name) or {}).get("logical")
         if not logical:
             continue
         out_w, out_h = logical["width"], logical["height"]
-        cols = columns.setdefault(out_name, [])
+        cols = columns.get(out_name, [])
 
-        # new windows go into the default side's first column with room
+        # new PiP windows go into the default side's first column with room
         known = {i for c in cols for i in c["wins"]}
-        new_wids = sorted(set(by_id) - known)
+        new_wids = sorted(i for i, w in all_by_id.items()
+                          if w["pip"] and i not in known)
         for wid in new_wids:
             for c in cols:
                 if (c["side"] == DEFAULT_SIDE
-                        and used_height(c["wins"] + [wid], by_id) <= avail_height(out_h)):
+                        and used_height(c["wins"] + [wid], all_by_id) <= avail_height(out_h)):
                     c["wins"].append(wid)
                     break
             else:
                 cols.append({"side": DEFAULT_SIDE, "wins": [wid]})
 
+        # Other floating windows join a stack when placed in an existing
+        # column (matched horizontally; vertical order follows their y), or
+        # seed a new stack when dropped into an empty corner on either side.
+        managed = {i for c in cols for i in c["wins"]}
+        candidates = sorted(
+            (i for i, w in all_by_id.items()
+             if not w["pip"] and i not in managed),
+            key=lambda i: (all_by_id[i]["pos"] or (0, 0))[1])
+        for wid in candidates:
+            pos = all_by_id[wid]["pos"]
+            if not pos:
+                continue
+            info = col_centers(cols, all_by_id, out_w)
+            if info:
+                cx = pos[0] + all_by_id[wid]["size"][0] / 2
+                match = any(e["left"] - GAP <= cx <= e["right"] + GAP
+                            for e in info)
+            else:
+                match = at_empty_corner(
+                    pos, all_by_id[wid]["size"], out_w, out_h,
+                    ref.get(out_name, {}))
+            if match:
+                drop_window(cols, wid, all_by_id, out_w, info)
+
+        managed_ids = {i for c in cols for i in c["wins"]}
+        if not managed_ids:
+            columns.pop(out_name, None)
+            continue
+        by_id = {i: all_by_id[i] for i in managed_ids}
+
         # Learn the working-area corner. New PiPs open at the configured
-        # corner before we move them, so the outermost edge of any window
-        # teaches us that corner. Done from all windows (not just new ones)
-        # so a window whose position is briefly absent still gets learned.
+        # corner before we move them, so the outermost edge of a PiP teaches
+        # us that corner. Generic floating windows are skipped here because
+        # they may have been dropped slightly off the exact corner.
         r = ref.setdefault(out_name, {})
         if not r:
             for wid, w in by_id.items():
+                if not all_by_id[wid]["pip"]:
+                    continue
                 pos = w["pos"]
                 if not pos:
                     continue
@@ -490,6 +554,12 @@ def relayout():
                 placed.pop(wid, None)  # move may be ignored mid-drag; retry when settled
             else:
                 placed[wid] = sig
+
+    live_ids = {i for cols in columns.values() for c in cols for i in c["wins"]}
+    for d in (expected, sizes, placed):
+        for i in list(d):
+            if i not in live_ids:
+                del d[i]
 
 
 def main():

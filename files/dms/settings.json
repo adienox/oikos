@@ -578,7 +578,8 @@
       "panelRows": 6
     },
     "plugin_dashBattery": {
-      "health": true
+      "health": true,
+      "smoothing": "1"
     },
     "wellbeing": {
       "panelRows": 5
