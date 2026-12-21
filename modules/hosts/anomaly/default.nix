@@ -69,6 +69,23 @@
 
       sops.secrets."anomaly/arete-deploy".owner = "cache-builder";
       sops.secrets."anomaly/harmonia" = {};
+
+      systemd.services.tack-update-dispatch = {
+        serviceConfig.Type = "oneshot";
+        path = [pkgs.gh];
+        script = ''
+          GH_TOKEN=$(cat ${config.sops.secrets."anomaly/oikos-runner".path}) \
+            gh workflow run tack-update.yml --repo adienox/oikos
+        '';
+      };
+
+      systemd.timers.tack-update-dispatch = {
+        wantedBy = ["timers.target"];
+        timerConfig = {
+          OnCalendar = "*-*-* 00:00:00 Asia/Kathmandu";
+          Persistent = true;
+        };
+      };
     };
   };
 }
