@@ -153,9 +153,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "0cfff28b919edf7b5ee336e4f9f0aade837065c5",
-    "narHash": "sha256-lkU6aoyX+VjuwsDCXk+dTxKWB7SvJhaE3v4H2i3JDso=",
-    "lastModified": 1797956338,
+    "rev": "70b67a60412f3dbdcd7d11e8a324ca6486e2b515",
+    "narHash": "sha256-NF3fDnTSisdhkpt+xhoUM2P/Cioap7YZbpsz2smfKac=",
+    "lastModified": 1797970791,
     "public": true
   },
   "vicinae-extensions": {
