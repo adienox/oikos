@@ -43,6 +43,8 @@
           COMPROMISED_PASSWORD_CHECK: true
           DISABLE_SERVER_SIDE_REQUESTS: false
 
+          BG_HELPER_URL: http://bg-helper:3000
+
           hibernate.connection.url:jdbc:postgresql://postgres:5432/piped
           hibernate.connection.username:piped
           hibernate.connection.password:${config.sops.placeholder."containers/piped-postgres"}
@@ -132,6 +134,16 @@
               containerConfig = {
                 image = "docker.io/1337kavin/piped-proxy:latest";
                 publishPorts = ["8082:8080"];
+              };
+            }
+          ];
+
+          piped-bg-helper = lib.mkMerge [
+            common
+            {
+              containerConfig = {
+                image = "docker.io/1337kavin/bg-helper-server:latest";
+                networkAliases = ["bg-helper"];
               };
             }
           ];
