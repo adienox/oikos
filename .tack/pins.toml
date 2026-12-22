@@ -74,5 +74,5 @@ url = "github:Gerg-L/spicetify-nix"
 url = "github:0xc000022070/zen-browser-flake"
 
 [inputs.mobile-nixos]
-url = "github:adienox/mobile-nixos/alioth-upstream"
+url = "github:adienox/mobile-nixos"
 type = "fetch"
