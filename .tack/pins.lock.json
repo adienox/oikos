@@ -1,0 +1,188 @@
+{
+  "$declared": {
+    "den": "github:denful/den/v0.20.0",
+    "disko": "github:nix-community/disko",
+    "dms": "github:duxlabs-dev/dux-shell/stable",
+    "dms-plugin": "github:AvengeMedia/dms-plugin-registry",
+    "home-manager": "github:nix-community/home-manager",
+    "import-tree": "github:denful/import-tree",
+    "mobile-nixos": "github:adienox/mobile-nixos",
+    "niri-snap": "github:adienox/niri-snap",
+    "nix-index-database": "github:nix-community/nix-index-database",
+    "nixos-hardware": "github:NixOS/nixos-hardware/master",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "quadlet-nix": "github:SEIAROTg/quadlet-nix",
+    "sops-nix": "github:Mic92/sops-nix",
+    "spicetify-nix": "github:Gerg-L/spicetify-nix",
+    "vicinae": "github:vicinaehq/vicinae",
+    "vicinae-extensions": "github:vicinaehq/extensions",
+    "xremap": "github:xremap/nix-flake",
+    "zen-browser": "github:0xc000022070/zen-browser-flake"
+  },
+  "den": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "den",
+    "rev": "12b2146708a7bc96f26604ae6dd4fd1d0c0d4691",
+    "narHash": "sha256-4RqSFoccwakuCWob78d28kUOjuHdhT1TVETLNaX8NdA=",
+    "lastModified": 1794889876,
+    "public": true
+  },
+  "disko": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "disko",
+    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+    "lastModified": 1797949780,
+    "public": true
+  },
+  "dms": {
+    "type": "github",
+    "owner": "duxlabs-dev",
+    "repo": "dux-shell",
+    "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
+    "narHash": "sha256-fZ/ghRDW7DhYP9y4jI8hvlNP8E4q0AAnp2XG+VDycrc=",
+    "lastModified": 1797622960,
+    "public": true
+  },
+  "dms-plugin": {
+    "type": "github",
+    "owner": "AvengeMedia",
+    "repo": "dms-plugin-registry",
+    "rev": "7fd42614532e0d3839d1fcef4e2c866517e56ae0",
+    "narHash": "sha256-9I6fy1fc/EmCD0tjnw03c9uKjeNkE6yoRsll2725p3w=",
+    "lastModified": 1797949740,
+    "public": true
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
+    "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
+    "lastModified": 1797947730,
+    "public": true
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110,
+    "public": true
+  },
+  "mobile-nixos": {
+    "type": "github",
+    "owner": "adienox",
+    "repo": "mobile-nixos",
+    "rev": "1a9e0af79dc7b5e29ed772f1a8a76fcbd9d45fdf",
+    "narHash": "sha256-iDdtwk/dFb6AsXMtcOpZixxXl6C1HNUPe6cglxxHO7M=",
+    "lastModified": 1772289954,
+    "archive": {
+      "hash": "sha256-ebA0Y3XMVVw7cyvIo3L/HKeTVPD7XOZf6IA4k9Un/1w=",
+      "outHash": "sha256-D7f2QwQCYHmR1T3ys4X5CKcvtSVV1E4F5CNhxd5JTAI="
+    },
+    "public": true
+  },
+  "niri-snap": {
+    "type": "github",
+    "owner": "adienox",
+    "repo": "niri-snap",
+    "rev": "75ffc08e7d9bec389e4d01a3082dd293fc9ebf31",
+    "narHash": "sha256-/Jio0hYjIJpdyierhQREKi3AWDExXqM25i7OGCfh0Gw=",
+    "lastModified": 1792860888,
+    "public": true
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "4894db370ace3c3b695b176365a012301beff053",
+    "narHash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A=",
+    "lastModified": 1797756384,
+    "public": true
+  },
+  "nixos-hardware": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixos-hardware",
+    "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+    "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+    "lastModified": 1797933450,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
+    "public": true
+  },
+  "quadlet-nix": {
+    "type": "github",
+    "owner": "SEIAROTg",
+    "repo": "quadlet-nix",
+    "rev": "b1ab23cc9daa0e293318516fc7b85a226e2dc1e7",
+    "narHash": "sha256-f/TfjgSAk5hwm/vLku7p2yYzXLBvrc8o3WuEcasPr60=",
+    "lastModified": 1796575557,
+    "public": true
+  },
+  "sops-nix": {
+    "type": "github",
+    "owner": "Mic92",
+    "repo": "sops-nix",
+    "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+    "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+    "lastModified": 1796704025,
+    "public": true
+  },
+  "spicetify-nix": {
+    "type": "github",
+    "owner": "Gerg-L",
+    "repo": "spicetify-nix",
+    "rev": "67e42004ace9d2f0b7ced130b0ee7ffd40ea88a9",
+    "narHash": "sha256-SSC3MIplF+aBU1MxF87WZVmNolPAfC3zJ1uSGX0pKBE=",
+    "lastModified": 1797760855,
+    "public": true
+  },
+  "vicinae": {
+    "type": "github",
+    "owner": "vicinaehq",
+    "repo": "vicinae",
+    "rev": "0cfff28b919edf7b5ee336e4f9f0aade837065c5",
+    "narHash": "sha256-lkU6aoyX+VjuwsDCXk+dTxKWB7SvJhaE3v4H2i3JDso=",
+    "lastModified": 1797956338,
+    "public": true
+  },
+  "vicinae-extensions": {
+    "type": "github",
+    "owner": "vicinaehq",
+    "repo": "extensions",
+    "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
+    "narHash": "sha256-//dogaU02IhMXFgFOcyUfucN7O1zWzxvYGZbwUK7HjI=",
+    "lastModified": 1796845064,
+    "public": true
+  },
+  "xremap": {
+    "type": "github",
+    "owner": "xremap",
+    "repo": "nix-flake",
+    "rev": "cd40cbae4207ebff96b044bc13478a1dc25dae59",
+    "narHash": "sha256-XM5P1x/5MiIpTAooRK3oAG8CXiLEU9II8w3W1amKJXg=",
+    "lastModified": 1797361318,
+    "public": true
+  },
+  "zen-browser": {
+    "type": "github",
+    "owner": "0xc000022070",
+    "repo": "zen-browser-flake",
+    "rev": "e88cbfb2d6aa458f2878a39af39ce951b98cfc08",
+    "narHash": "sha256-Fquw5FRTtjg0m2t3uTzQ/EiHMNWqbq1P8KQjNVP951Y=",
+    "lastModified": 1797964808,
+    "public": true
+  }
+}
