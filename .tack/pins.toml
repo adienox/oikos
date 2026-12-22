@@ -76,7 +76,3 @@ url = "github:0xc000022070/zen-browser-flake"
 [inputs.mobile-nixos]
 url = "github:adienox/mobile-nixos/alioth-upstream"
 type = "fetch"
-
-[inputs.neomacs]
-url = "github:eval-exec/neomacs"
-exclude_follow = ["nixpkgs"]

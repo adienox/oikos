@@ -69,6 +69,7 @@
 
       sops.secrets."anomaly/arete-deploy".owner = "cache-builder";
       sops.secrets."anomaly/harmonia" = {};
+      sops.secrets."anomaly/oikos-runner" = {};
 
       systemd.services.tack-update-dispatch = {
         serviceConfig.Type = "oneshot";
