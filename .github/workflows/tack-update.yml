@@ -1,8 +1,6 @@
 name: update tack pins
 
 on:
-  schedule:
-    - cron: "15 18 * * *"   # 00:00 Asia/Kathmandu
   workflow_dispatch:
 
 permissions:
