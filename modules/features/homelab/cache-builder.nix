@@ -62,6 +62,9 @@
       fi
       cd "$repo"
 
+      # Keep the existing checkout in sync with repoUrl if it was changed.
+      git remote set-url origin ${repoUrl}
+
       # This checkout is disposable: always match the remote exactly.
       git fetch origin ${branch}
       git checkout --force -B ${branch} origin/${branch}

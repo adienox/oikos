@@ -152,5 +152,12 @@
   },
   "journalCalendar": {
     "enabled": true
+  },
+  "niriSnap": {
+    "enabled": true,
+    "controls": false
+  },
+  "orbitHabits": {
+    "enabled": false
   }
 }

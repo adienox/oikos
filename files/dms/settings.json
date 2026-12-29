@@ -1019,6 +1019,20 @@
         "openCommand": "~/.config/scripts/emacs-frame emacs-float {file}",
         "newCommand": "~/.config/scripts/emacs-frame emacs-float denote-journal-new-or-existing-entry"
       }
+    },
+    {
+      "id": "dw_1797945185651_pfye98nfq",
+      "widgetType": "orgHabits",
+      "name": "Org Habits",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "habitFile": "~/Documents/notes/inbox/habits.org",
+        "days": 11,
+        "weekendTint": true
+      }
     }
   ],
   "touchpadAccelSpeed": 0,

@@ -111,43 +111,27 @@ user: {
 
   # ── screenshots ────────────────────────────────────────────────────────
   screenshotBinds =
-    if config.programs.niri-snap.enable or false
-    then {
+    if config.programs.dank-material-shell.enable or false
+    then let
+      ipc = "dms ipc call niriSnap";
+    in {
       "Print" = titled "Screenshot: region" {
-        spawn = [
-          "niri-snap"
-          "freeze"
-        ];
+        spawn-sh = ["${ipc} capture region true toolbar"];
       };
       "Ctrl+Print" = titled "Screenshot: window" {
-        spawn = [
-          "niri-snap"
-          "window"
-        ];
+        spawn-sh = ["${ipc} capture window false toolbar"];
       };
       "Alt+Print" = titled "Screenshot: screen" {
-        spawn = [
-          "niri-snap"
-          "screen"
-        ];
+        spawn-sh = ["${ipc} capture screen false toolbar"];
       };
       "Mod+Print" = titled "Screenshot: repeat" {
-        spawn = [
-          "niri-snap"
-          "repeat"
-        ];
+        spawn-sh = ["${ipc} repeatLast"];
       };
       "XF86SelectiveScreenshot" = titled "Screenshot: region" {
-        spawn = [
-          "niri-snap"
-          "freeze"
-        ];
+        spawn-sh = ["${ipc} capture region true toolbar"];
       };
       "Ctrl+XF86SelectiveScreenshot" = titled "Screenshot: window" {
-        spawn = [
-          "niri-snap"
-          "window"
-        ];
+        spawn-sh = ["${ipc} capture window false toolbar"];
       };
     }
     else

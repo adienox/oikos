@@ -7,6 +7,7 @@
       asp.mpv
       asp.spicetify
       asp.easyeffects
+      asp.player-url-hook
     ];
 
     homeManager = {pkgs, ...}: {
