@@ -1,0 +1,14 @@
+# player-url-hook rules
+#
+# Each rule is: <glob-pattern> <command>
+# Patterns are shell globs matched against the player's metadata url.
+# The first matching rule wins. Commands run via `bash -c` in the background.
+# The matched URL is available as $PLAYER_URL and as $1.
+#
+# Examples:
+# *youtube.com/watch*    notify-send "Playing on YouTube" "$PLAYER_URL"
+# *twitch.tv/*           echo "$PLAYER_URL" >> "$HOME/played.log"
+# *spotify.com/track/*   mpv --no-video "$PLAYER_URL"
+
+*miruro.to/watch*        sonyctl --listening cinema "ichos"
+*piped.adhk.dev/watch*   sonyctl --listening standard "ichos"
