@@ -73,7 +73,7 @@
         yad
         qbittorrent
         zathura_poppler
-        packet
+        # packet
       ];
 
       services.mpris-proxy.enable = true;

@@ -1,6 +1,10 @@
 {
   den.aspects.karakeep = {host, ...}: {
     nixos = {config, ...}: {
+      # FIXME: remove once unstable is synced with master
+      nixpkgs.config.permittedInsecurePackages = [
+        "pnpm-11.27.0"
+      ];
       services.karakeep = {
         enable = true;
 

@@ -49,6 +49,7 @@ url = "github:xremap/nix-flake"
 # ── desktop ─────────────────────────────────────────────────────────────
 [inputs.dms]
 url = "github:duxlabs-dev/dux-shell/stable"
+exclude_follow = ["*"]
 
 [inputs.dms-plugin]
 url = "github:AvengeMedia/dms-plugin-registry"

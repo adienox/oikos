@@ -90,7 +90,7 @@
           };
           hash = lib.mkOption {
             type = lib.types.str;
-            default = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
+            default = "sha256-i43rOra4tvTQJzl9Zw+yQTLYwt37XxJWzsU9YG9Jev8=";
             description = "Fixed-output hash for the custom Caddy build. Build once and copy the real hash from the error.";
           };
           tokenVar = lib.mkOption {

@@ -967,7 +967,7 @@
   "frameRounding": 12,
   "frameShowOnOverview": true,
   "frameBarInsetPadding": 8,
-  "configVersion": 52,
+  "configVersion": 55,
   "bluetoothMprisEnabled": false,
   "lockPamExternallyManaged": false,
   "enableFprint": true,

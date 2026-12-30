@@ -7,7 +7,7 @@
       asp.emacs
       asp.git
       asp.pi
-      asp.platformio
+      # asp.platformio
     ];
 
     homeManager = {pkgs, ...}: {

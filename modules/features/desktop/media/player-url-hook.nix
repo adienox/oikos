@@ -7,13 +7,18 @@
       helpers,
       ...
     }: let
-      binPath = with pkgs;
-        lib.makeBinPath [
+      binPath = lib.concatStringsSep ":" [
+        "${config.home.homeDirectory}/.local/bin"
+        (lib.makeBinPath (with pkgs; [
           bash
           playerctl
+          python3
+          bluez
           coreutils
           gnugrep
-        ];
+          libnotify
+        ]))
+      ];
 
       rulesPath = "${config.xdg.configHome}/player-url-hook/rules";
     in {
