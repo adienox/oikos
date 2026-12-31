@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# @vicinae.schemaVersion 1
+# @vicinae.title Capture to Inbox
+# @vicinae.mode silent
+# @vicinae.icon 📥
+# @vicinae.argument1 {"type": "text", "placeholder": "Headline"}
+# @vicinae.argument2 {"type": "text", "placeholder": "Body", "optional": true}
+
+set -euo pipefail
+
+input="$1"
+body="${2:-}"
+inbox_file="$HOME/Documents/notes/inbox/inbox.org"
+
+if [[ -z "${input//[[:space:]]/}" ]]; then
+    exit 0
+fi
+
+first_line="${input%%$'\n'*}"
+if [[ "$input" == *$'\n'* ]]; then
+    extra_body="${input#*$'\n'}"
+    if [[ -n "$extra_body" ]]; then
+        body="${body:+$body$'\n\n'}$extra_body"
+    fi
+fi
+
+title="$(printf '%s' "$first_line" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
+created="$(date '+[%Y-%m-%d %a %H:%M]')"
+
+mkdir -p "$(dirname "$inbox_file")"
+
+tmp="$(mktemp "$(dirname "$inbox_file")/.inbox-capture.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+
+{
+    printf '* TODO %s\n' "$title"
+    printf ':PROPERTIES:\n:CREATED:  %s\n:END:\n\n' "$created"
+    if [[ -n "$body" ]]; then
+        printf '%s\n\n' "$body"
+    fi
+    if [[ -f "$inbox_file" ]]; then
+        cat "$inbox_file"
+    fi
+} > "$tmp"
+
+if [[ -f "$inbox_file" ]]; then
+    chmod --reference="$inbox_file" "$tmp"
+else
+    chmod 0644 "$tmp"
+fi
+
+mv "$tmp" "$inbox_file"
+trap - EXIT
+
+echo "Captured to inbox!"
