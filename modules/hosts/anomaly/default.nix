@@ -33,6 +33,14 @@
         inputs.nixos-hardware.nixosModules.lenovo-legion-15arh05h
       ];
 
+      services.ncro.settings.upstreams = [
+        {
+          priority = 20;
+          url = "https://cache.nixos-cuda.org";
+          public_key = "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=";
+        }
+      ];
+
       boot.kernelPackages = pkgs.linuxPackages_zen;
 
       # Legion-specific Prime bus IDs (overrides the nixos-hardware defaults).
