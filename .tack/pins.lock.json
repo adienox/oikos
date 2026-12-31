@@ -7,6 +7,7 @@
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:denful/import-tree",
     "mobile-nixos": "github:adienox/mobile-nixos/alioth-upstream",
+    "ncro": "github:manic-systems/ncro",
     "niri-snap": "github:adienox/niri-snap",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware/master",
@@ -50,30 +51,18 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-<<<<<<< HEAD
     "rev": "3a3c23ce51ca373d8cf1c2874839405716cb2ec6",
     "narHash": "sha256-jVKat9wEbsyl4AT/kQdBcVUJJaUfFYwbXcrFiaXQHbc=",
     "lastModified": 1798603137,
-=======
-    "rev": "8db998e12f391d766d025d4d3b1088d17791ba97",
-    "narHash": "sha256-qf/RVYq3gveyor8WdG3I1o7jl243AEIMqHZpyFaJlPk=",
-    "lastModified": 1798565348,
->>>>>>> 2b283880a3c9a8c9111a028126159d277a332545
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-<<<<<<< HEAD
     "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
     "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
     "lastModified": 1798600324,
-=======
-    "rev": "0b8ed64e63c69c08426845e583ea89c4f117bb5f",
-    "narHash": "sha256-ne9AGKDSeXO0wPx9gVxiqzxYqrwkGW2SnZK8N5KFZOU=",
-    "lastModified": 1798560109,
->>>>>>> 2b283880a3c9a8c9111a028126159d277a332545
     "public": true
   },
   "import-tree": {
@@ -96,6 +85,15 @@
       "hash": "sha256-WwMsxwIhuPWZOQO+zry+qvn9D9Ym1CATiqjPM9/Mdmw=",
       "outHash": "sha256-BAo/ddhMYJB9edkhYkKcymNALwvuabY2a6xzHcXNHuc="
     },
+    "public": true
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+    "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+    "lastModified": 1798161819,
     "public": true
   },
   "niri-snap": {
