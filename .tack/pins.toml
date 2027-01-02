@@ -25,7 +25,7 @@ url = "github:nix-community/home-manager"
 
 # ── den ─────────────────────────────────────────────────────────────────
 [inputs.den]
-url = "github:denful/den/v0.20.0"
+url = "github:denful/den"
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
@@ -45,6 +45,10 @@ url = "github:SEIAROTg/quadlet-nix"
 
 [inputs.xremap]
 url = "github:xremap/nix-flake"
+
+[inputs.ncro]
+url = "github:manic-systems/ncro"
+exclude_follow = ["*"]
 
 # ── desktop ─────────────────────────────────────────────────────────────
 [inputs.dms]
@@ -77,7 +81,3 @@ url = "github:0xc000022070/zen-browser-flake"
 [inputs.mobile-nixos]
 url = "github:adienox/mobile-nixos/alioth-upstream"
 type = "fetch"
-
-[inputs.ncro]
-url = "github:manic-systems/ncro"
-exclude_follow = ["*"]

@@ -49,6 +49,7 @@
 
     layout = {
       gaps = 5;
+      fullscreen-backdrop-color = "transparent";
 
       struts = {
         left = 0;

@@ -15,7 +15,7 @@
         open-focused = false;
         # Browsers also send an XDG activation request when popping the PiP
         # out, which focuses it regardless of open-focused. Ignore that too.
-        # on-xdg-activate = "ignore"; # Only works after next release from 26.04
+        on-xdg-activate = "ignore";
         default-floating-position._props = {
           relative-to = "top-right";
           x = 5;

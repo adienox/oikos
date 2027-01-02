@@ -24,7 +24,6 @@
       asp.wallpaper-git
       asp.media
       asp.xremap
-      asp.niri-snap
     ];
 
     nixos = {

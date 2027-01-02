@@ -19,6 +19,7 @@
           "radio_browser"
           "google_translate"
           "openweathermap"
+          "mcp_server"
         ];
 
         themes = with pkgs.home-assistant-themes; [

@@ -95,7 +95,7 @@
             ydotool = "${pkgs.ydotool}/bin/ydotool";
             xremap-layer-pause = "${user.paths.scripts}/service/xremap-layer-pause";
           in {
-            ExecStart = " ${xremap-layer-pause} -n niri-snap --stop-cmd '${ydotool} key 193:1 193:0' --start-cmd '${ydotool} key 194:1 194:0'";
+            ExecStart = " ${xremap-layer-pause} -n niri-snap-dms --stop-cmd '${ydotool} key 193:1 193:0' --start-cmd '${ydotool} key 194:1 194:0'";
             Restart = "on-failure";
           };
           Install.WantedBy = ["graphical-session.target"];

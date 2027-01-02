@@ -6,13 +6,6 @@
 
         lfs.enable = true;
 
-        dump = {
-          enable = true;
-          interval = "weekly";
-          age = "2w";
-          type = "tar.zst";
-        };
-
         settings = {
           DEFAULT.APP_NAME = "Forgejo";
 

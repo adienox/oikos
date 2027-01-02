@@ -14,7 +14,7 @@
       programs.fish = {
         enable = true;
         interactiveShellInit = ''
-          not set -q INSIDE_EMACS; and ${pkgs.fastfetch}/bin/fastfetch
+          not set -q INSIDE_EMACS; and ff
           set -gx LS_COLORS (${lib.getExe pkgs.vivid} generate ansi)
         '';
         shellInit = ''
@@ -90,6 +90,13 @@
               description = "Print the URL tagged on the screenshot's Comment field";
               body = ''
                 ${pkgs.exiftool}/bin/exiftool -s3 -Comment $argv
+              '';
+            };
+            ff = {
+              description = "Run fastfetch with a random logo";
+              body = ''
+                set -l logos ~/.config/fastfetch/logos/*.txt
+                ${pkgs.fastfetch}/bin/fastfetch --logo-type file --logo (random choice $logos) $argv
               '';
             };
           }

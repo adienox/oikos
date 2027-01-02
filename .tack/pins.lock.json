@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "den": "github:denful/den/v0.20.0",
+    "den": "github:denful/den",
     "disko": "github:nix-community/disko",
     "dms": "github:duxlabs-dev/dux-shell/stable",
     "dms-plugin": "github:AvengeMedia/dms-plugin-registry",
@@ -24,18 +24,18 @@
     "type": "github",
     "owner": "denful",
     "repo": "den",
-    "rev": "12b2146708a7bc96f26604ae6dd4fd1d0c0d4691",
-    "narHash": "sha256-4RqSFoccwakuCWob78d28kUOjuHdhT1TVETLNaX8NdA=",
-    "lastModified": 1794889876,
+    "rev": "614dec5e4a8633adbc248d909e771a4c097b2380",
+    "narHash": "sha256-xW8PusLOCgb519vA8LCmzI5U3NS48D/7d1Yj8Zi+/hk=",
+    "lastModified": 1798090916,
     "public": true
   },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
-    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
-    "lastModified": 1797949780,
+    "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
+    "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
+    "lastModified": 1798698284,
     "public": true
   },
   "dms": {
@@ -51,18 +51,18 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "3a3c23ce51ca373d8cf1c2874839405716cb2ec6",
-    "narHash": "sha256-jVKat9wEbsyl4AT/kQdBcVUJJaUfFYwbXcrFiaXQHbc=",
-    "lastModified": 1798603137,
+    "rev": "aa94e95ae4472095dd74211c76b2bac066acc5fa",
+    "narHash": "sha256-FmtxegQSdT8rxAdkFipZ4zLLGO2V68rT80SQ6ezYgOs=",
+    "lastModified": 1798685288,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
-    "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
-    "lastModified": 1798600324,
+    "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+    "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+    "lastModified": 1798625128,
     "public": true
   },
   "import-tree": {
@@ -127,9 +127,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
-    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
-    "lastModified": 1798465808,
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+    "lastModified": 1798585937,
     "public": true
   },
   "quadlet-nix": {
@@ -163,9 +163,9 @@
     "type": "github",
     "owner": "vicinaehq",
     "repo": "vicinae",
-    "rev": "ef5b4f42b3b44c21d5d571cc06cc397380fcafc7",
-    "narHash": "sha256-ZjK7Fde4rCV82Fr5yZdCB4JzyuDIJG/0XP4Yl9AWEOA=",
-    "lastModified": 1798493982,
+    "rev": "73b6c08d4444fa07310324cc7bb09912d75b31ed",
+    "narHash": "sha256-FfeXTUxvTNBOzlQOMZy0XuXPnsg0Q2K8o+KQNMAXhFg=",
+    "lastModified": 1798682394,
     "public": true
   },
   "vicinae-extensions": {
@@ -190,9 +190,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "ab3b9154613f16249f62cd976f18da54107cdad6",
-    "narHash": "sha256-MqTXQ0rRh9R+JGHTZ9pncm7l1NnYh0gVIaKrpAuguLY=",
-    "lastModified": 1798587176,
+    "rev": "0bc97d1ec31598634408af5851eb78158e146799",
+    "narHash": "sha256-XcTBkv2VI4L+qmMqvVLLXIBwFjWL0MKK7fzDYXGXEbs=",
+    "lastModified": 1798616813,
     "public": true
   }
 }

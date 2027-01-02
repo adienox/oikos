@@ -43,10 +43,12 @@ user: {
       spawn-sh = ["vicinae vicinae://launch/core/search-emojis"];
     };
     "Mod+XF86AudioMedia" = titled "Dictation" {
-      spawn-sh = ["vicinae dictation toggle"];
+      press.spawn-sh = ["vicinae dictation start"];
+      release.spawn-sh = ["vicinae dictation stop"];
     };
-    "Alt+XF86AudioPlay" = titled "Dictation" {
-      spawn-sh = ["vicinae dictation toggle"];
+    "Mod+XF86AudioPlay" = titled "Dictation" {
+      press.spawn-sh = ["vicinae dictation start"];
+      release.spawn-sh = ["vicinae dictation stop"];
     };
     "Alt+C" = titled "Open Launcher: Clipboard History" {
       spawn-sh = ["vicinae vicinae://launch/clipboard/history"];

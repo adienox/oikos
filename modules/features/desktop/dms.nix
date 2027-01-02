@@ -74,6 +74,10 @@
         dms-settings
         dms-toggle-dnd
         jq
+        wl-clipboard
+        python3
+        wf-recorder
+        ffmpeg
       ];
 
       sops.secrets = {

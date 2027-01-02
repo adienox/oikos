@@ -1116,5 +1116,7 @@
   "displayProfileAutoSelect": false,
   "terminalPalette": "default",
   "motionDuration": 0,
-  "controlCenterColumns": 8
+  "controlCenterColumns": 8,
+  "spotlightBarShowModeChips": true,
+  "niriOverviewOverlayEnabled": false
 }
